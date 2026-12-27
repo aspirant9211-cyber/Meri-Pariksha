@@ -1484,6 +1484,15 @@ body:has(#p6hub.screen.on) .tabs{display:flex}
 /* === Subtle Background Prefetch Chip === */
 #pfChip{display:none;position:fixed;right:12px;bottom:12px;z-index:9990;background:rgba(15,23,42,.86);color:#e2e8f0;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:600;backdrop-filter:blur(6px);pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.22)}
 #pfChip.show{display:inline-flex;align-items:center;gap:6px}
+
+/* === AP History Unit Polish (v41) === */
+.ufilter-wrap{display:flex;flex-direction:column;gap:8px;margin:8px 0 8px}
+.usearch{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line,rgba(128,128,128,.28));background:var(--card,#fff);color:var(--ink,#1a1f2c);font-size:13.5px;outline:none}
+.usearch:focus{border-color:#3b6df0}
+button[data-s^="hunit"]:not([data-s$=":PYQ"]),button[data-s^="hworld"]:not([data-s$=":PYQ"]){border-left:3px solid #3b6df0!important;background:linear-gradient(90deg,rgba(59,109,240,.06),transparent 65%)!important}
+button[data-s^="hunit"]:not([data-s$=":PYQ"]) em,button[data-s^="hworld"]:not([data-s$=":PYQ"]) em{color:#3b6df0!important}
+button[data-s$=":PYQ"]{border-left:3px solid #c2364a!important;background:linear-gradient(90deg,rgba(194,54,74,.07),transparent 65%)!important}
+button[data-s$=":PYQ"] em{color:#c2364a!important}
 </style><script>
 window.HPROF_UNIT1=window.HPROF_UNIT1||{A:new Array(500),PYQ:new Array(47),__stub:1};
 window.HPROF_UNIT2=window.HPROF_UNIT2||{A:new Array(615),PYQ:new Array(60),__stub:1};
@@ -1507,7 +1516,7 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
   sc.onload=function(){
     var q=window.__hprofInflight[fileName]||[];
     delete window.__hprofInflight[fileName];
-    q.forEach(function(fn){try{fn();}catch(e){console.error(e);}});
+    q.forEach(function(fn){try{fn();}catch(e){console.error(e);}});if(typeof window.__paintSeen==='function')try{window.__paintSeen();}catch(e){}
   };
   sc.onerror=function(){
     delete window.__hprofInflight[fileName];
@@ -1984,4 +1993,19 @@ document.addEventListener('click',function(e){
 })();
 </script>
 
+<script>
+document.addEventListener('input',function(e){
+  if(!e.target||!e.target.classList||!e.target.classList.contains('usearch'))return;
+  var q=(e.target.value||'').toLowerCase().trim();
+  var activeBtn=document.querySelector('.ufilter button.on');
+  var mode=activeBtn?activeBtn.getAttribute('data-uf'):'all';
+  document.querySelectorAll('button[data-s^="hunit"],button[data-s^="hworld"]').forEach(function(c){
+    var s=c.getAttribute('data-s')||'';
+    var isPyq=s.endsWith(':PYQ');
+    var modeHide=(mode==='fresh'&&isPyq)||(mode==='pyq'&&!isPyq);
+    var txtHide=q&&c.innerText.toLowerCase().indexOf(q)===-1;
+    c.classList.toggle('uf-hide',modeHide||txtHide);
+  });
+});
+</script>
 </body></html>
