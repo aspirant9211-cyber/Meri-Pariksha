@@ -1,0 +1,1987 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Pariksha</title><meta name="theme-color" content="#3b6df0"><link rel="manifest" href="manifest.webmanifest"><style>body{margin:0}button{cursor:pointer}
+
+:root{
+  --bg:#f4f6fb;
+  --bg-elev:#eef1f9;
+  --card:#ffffff;
+  --card-2:#f8f9fd;
+  --text:#101528;
+  --muted:#636b84;
+  --line:#e2e6f2;
+  --line-soft:rgba(16,21,40,.06);
+  --ok:#16a34a;
+  --okbg:#e6f7ec;
+  --bad:#dc2626;
+  --badbg:#fdeaea;
+  --warn:#d97706;
+  --warnbg:#fef3c7;
+  --accent:#3b6df0;
+  --accent2:#f97316;
+  --dur:280ms;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.36,.64,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --shadow-sm:0 2px 8px -4px rgba(16,21,40,.12),0 1px 2px rgba(16,21,40,.04);
+  --shadow-md:0 12px 30px -16px rgba(16,21,40,.22),0 2px 6px rgba(16,21,40,.04);
+  --shadow-lg:0 20px 48px -20px rgba(16,21,40,.28),0 4px 12px rgba(16,21,40,.06);
+  --glass:rgba(244,246,251,.78);
+  --glass-card:rgba(255,255,255,.82);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0e19;
+    --bg-elev:#12172a;
+    --card:#151a2e;
+    --card-2:#1b213a;
+    --text:#eef1fc;
+    --muted:#9aa3c2;
+    --line:#252c4a;
+    --line-soft:rgba(255,255,255,.06);
+    --okbg:#102e1d;
+    --badbg:#381419;
+    --warnbg:#35250c;
+    --shadow-sm:0 2px 8px -4px rgba(0,0,0,.45);
+    --shadow-md:0 14px 34px -16px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.03);
+    --shadow-lg:0 22px 52px -18px rgba(0,0,0,.72);
+    --glass:rgba(11,14,25,.76);
+    --glass-card:rgba(21,26,46,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0e19;
+  --bg-elev:#12172a;
+  --card:#151a2e;
+  --card-2:#1b213a;
+  --text:#eef1fc;
+  --muted:#9aa3c2;
+  --line:#252c4a;
+  --line-soft:rgba(255,255,255,.06);
+  --okbg:#102e1d;
+  --badbg:#381419;
+  --warnbg:#35250c;
+  --shadow-sm:0 2px 8px -4px rgba(0,0,0,.45);
+  --shadow-md:0 14px 34px -16px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.03);
+  --shadow-lg:0 22px 52px -18px rgba(0,0,0,.72);
+  --glass:rgba(11,14,25,.76);
+  --glass-card:rgba(21,26,46,.8);
+}
+
+/* Complete per-exam mode palettes */
+:root[data-mode="rail"]{--accent:#3b6df0;--accent2:#f97316;--dur:190ms}
+:root[data-mode="mp"]{--accent:#16a34a;--accent2:#f59e0b;--dur:260ms}
+:root[data-mode="psc"]{--accent:#5b6fd1;--accent2:#d4a017;--dur:310ms}
+:root[data-mode="mpsi"]{--accent:#e11d48;--accent2:#f59e0b;--dur:240ms}
+:root[data-mode="v2ss"]{--accent:#0f766e;--accent2:#14b8a6;--dur:260ms}
+:root[data-mode="hprof"]{--accent:#7c3aed;--accent2:#ec4899;--dur:290ms}
+:root[data-mode="rev"]{--accent:#8b5cf6;--accent2:#14b8a6;--dur:260ms}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Bricolage Grotesque","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  transition:background-color .45s var(--ease-out),color .35s var(--ease-out);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* Ambient aurora background */
+body::before,body::after{
+  content:"";
+  position:fixed;
+  pointer-events:none;
+  z-index:0;
+  border-radius:50%;
+  filter:blur(70px);
+  will-change:transform,opacity;
+  transition:background .7s var(--ease-out),transform 1s var(--ease-out),opacity .6s var(--ease-out);
+}
+body::before{
+  top:-18%;
+  left:-14%;
+  width:72vw;
+  height:52vh;
+  max-width:680px;
+  background:radial-gradient(circle,var(--accent) 0%,transparent 70%);
+  opacity:.18;
+  transform:translate3d(0,0,0) scale(1);
+}
+body::after{
+  top:-12%;
+  right:-18%;
+  width:56vw;
+  height:42vh;
+  max-width:520px;
+  background:radial-gradient(circle,var(--accent2) 0%,transparent 72%);
+  opacity:.11;
+  transform:translate3d(0,0,0) scale(.95);
+}
+:root[data-mode] body::before{
+  opacity:.24;
+  transform:translate3d(6%,8%,0) scale(1.16);
+}
+:root[data-mode] body::after{
+  opacity:.15;
+  transform:translate3d(-6%,12%,0) scale(1.1);
+}
+
+.app{
+  position:relative;
+  z-index:1;
+  max-width:560px;
+  margin:0 auto;
+  min-height:100%;
+  padding:18px 16px 108px;
+}
+
+/* Directional screen transitions */
+.screen{display:none;will-change:transform,opacity}
+.screen.on{
+  display:block;
+  animation:screenFadeUp .42s var(--ease-out) both;
+}
+.screen.on.nav-fwd{animation:screenInFwd .38s var(--ease-out) both}
+.screen.on.nav-back{animation:screenInBack .36s var(--ease-out) both}
+@keyframes screenFadeUp{
+  from{opacity:0;transform:translate3d(0,16px,0) scale(.99)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes screenInFwd{
+  from{opacity:0;transform:translate3d(28px,0,0) scale(.992)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes screenInBack{
+  from{opacity:0;transform:translate3d(-24px,0,0) scale(.992)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translate3d(0,16px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+
+/* Typography */
+h1{
+  font-size:clamp(28px,6.8vw,36px);
+  line-height:1.08;
+  margin:18px 0 8px;
+  font-weight:800;
+  letter-spacing:-.028em;
+}
+#home h1{
+  background:linear-gradient(125deg,var(--text) 45%,color-mix(in srgb,var(--accent) 78%,var(--text)));
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.sub{color:var(--muted);margin:0 0 22px;font-size:15px;line-height:1.45}
+
+/* Top bar & icon buttons */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top>b{letter-spacing:-.015em;font-weight:800}
+.iconbtn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  border:1px solid var(--line);
+  background:var(--glass-card);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  color:var(--text);
+  border-radius:13px;
+  height:40px;
+  min-width:40px;
+  padding:0 12px;
+  font:700 14px/1 inherit;
+  cursor:pointer;
+  box-shadow:var(--shadow-sm);
+  transition:transform .18s var(--ease-spring),border-color .2s,background-color .2s,box-shadow .2s;
+}
+.iconbtn:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow-md)}
+.iconbtn:active{transform:scale(.92)}
+button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:2px}
+
+/* Home Mode Cards */
+.modes{display:grid;gap:13px}
+.mode{
+  position:relative;
+  overflow:hidden;
+  text-align:left;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--text);
+  border-radius:22px;
+  padding:19px 20px 18px 22px;
+  font:inherit;
+  cursor:pointer;
+  box-shadow:var(--shadow-sm);
+  transition:transform .28s var(--ease-spring),box-shadow .28s var(--ease-out),border-color .25s var(--ease-out);
+  will-change:transform;
+}
+#home.on .mode{
+  opacity:0;
+  animation:cardRise .48s var(--ease-out) forwards;
+}
+#home.on .mode:nth-child(1){animation-delay:30ms}
+#home.on .mode:nth-child(2){animation-delay:80ms}
+#home.on .mode:nth-child(3){animation-delay:130ms}
+#home.on .mode:nth-child(4){animation-delay:180ms}
+#home.on .mode:nth-child(5){animation-delay:230ms}
+#home.on .mode:nth-child(6){animation-delay:280ms}
+@keyframes cardRise{
+  from{opacity:0;transform:translate3d(0,18px,0) scale(.98)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+.mode:hover{
+  transform:translateY(-3px);
+  border-color:color-mix(in srgb,var(--c) 45%,var(--line));
+  box-shadow:0 16px 34px -18px color-mix(in srgb,var(--c) 48%,rgba(16,21,40,.2)),var(--shadow-sm);
+}
+.mode:active{transform:scale(.975)}
+.mode::before{
+  content:"→";
+  position:absolute;
+  right:18px;
+  top:20px;
+  font-size:18px;
+  font-weight:800;
+  color:var(--c);
+  opacity:.55;
+  transition:transform .28s var(--ease-spring),opacity .2s;
+  z-index:2;
+}
+.mode:hover::before{transform:translateX(4px);opacity:1}
+.mode::after{
+  content:"";
+  position:absolute;
+  right:-44px;
+  top:-44px;
+  width:156px;
+  height:156px;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--c) 0%,transparent 70%);
+  opacity:.2;
+  transition:transform .55s var(--ease-out),opacity .4s;
+  pointer-events:none;
+}
+.mode:hover::after{transform:scale(1.55);opacity:.28}
+.mode b{display:block;font-size:21px;letter-spacing:-.015em;margin-bottom:4px;padding-right:26px}
+.mode span{color:var(--muted);font-size:13.8px;line-height:1.4;display:block;max-width:88%}
+.mode .seen{display:block;margin-top:9px;font-style:normal;font-weight:800;font-size:12.5px;color:var(--c,var(--accent))}
+.mode i{
+  position:absolute;
+  left:0;
+  top:14px;
+  bottom:14px;
+  width:5px;
+  border-radius:0 6px 6px 0;
+  background:var(--c);
+  box-shadow:0 0 12px color-mix(in srgb,var(--c) 50%,transparent);
+}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{
+  font-size:11.5px;
+  padding:4px 10px;
+  border-radius:99px;
+  background:color-mix(in srgb,var(--c) 12%,var(--card));
+  border:1px solid color-mix(in srgb,var(--c) 22%,transparent);
+  color:var(--text);
+  font-weight:700;
+  letter-spacing:.005em;
+}
+#xcard,#card{touch-action:pan-y}
+
+/* Shared-element morph transition */
+.morph{
+  position:fixed;
+  border-radius:22px;
+  z-index:90;
+  pointer-events:none;
+  will-change:transform,opacity,border-radius;
+  transform-origin:center center;
+  box-shadow:0 24px 60px -12px rgba(0,0,0,.35);
+  transition:
+    left .48s var(--ease-in-out),
+    top .48s var(--ease-in-out),
+    width .48s var(--ease-in-out),
+    height .48s var(--ease-in-out),
+    border-radius .48s var(--ease-in-out),
+    opacity .38s var(--ease-out);
+}
+
+/* Progress Bar & Meta */
+.bar{
+  height:7px;
+  background:var(--line);
+  border-radius:99px;
+  overflow:hidden;
+  margin:12px 0;
+}
+.bar div{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:99px;
+  box-shadow:0 0 10px color-mix(in srgb,var(--accent) 45%,transparent);
+  transition:width .55s var(--ease-out);
+}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.01em}
+
+.flame{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-weight:800;
+  font-size:14px;
+  color:var(--accent2);
+  padding:4px 9px;
+  border-radius:99px;
+  background:color-mix(in srgb,var(--accent2) 12%,transparent);
+}
+.flame svg{width:18px;height:18px;transition:transform .2s}
+.flame.pop svg{animation:bounce .65s var(--ease-spring)}
+@keyframes bounce{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.65) rotate(-12deg)}
+  65%{transform:scale(.92) rotate(4deg)}
+  100%{transform:scale(1)}
+}
+
+/* Timer Ring */
+.ring{position:relative;width:54px;height:54px;cursor:pointer;transition:transform .2s var(--ease-spring)}
+.ring:active{transform:scale(.92)}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4.6}
+.ring .bg{stroke:var(--line)}
+.ring .fg{
+  stroke:var(--accent);
+  stroke-linecap:round;
+  stroke-dasharray:113.1;
+  transition:stroke .3s,stroke-dashoffset .35s linear;
+}
+.ring.mid .fg{stroke:#f59e0b}
+.ring.low .fg{stroke:var(--bad)}
+.ring.low{animation:tick 1s ease-in-out infinite}
+@keyframes tick{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.ring em{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  font:800 13.5px/1 inherit;
+  font-style:normal;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Cards & Quiz Motion */
+.qwrap{perspective:1000px;margin-top:8px}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:20px 18px;
+  box-shadow:var(--shadow-md);
+  transition:box-shadow .3s var(--ease-out),border-color .25s,filter .28s var(--ease-out);
+  will-change:transform,opacity;
+}
+.card.in{animation:slideIn var(--dur) var(--ease-out) both}
+.card.in-back{animation:slideInBack var(--dur) var(--ease-out) both}
+.card.out{animation:slideOut calc(var(--dur) * .85) cubic-bezier(.4,0,1,1) forwards}
+.card.out-back{animation:slideOutBack calc(var(--dur) * .85) cubic-bezier(.4,0,1,1) forwards}
+@keyframes slideIn{
+  from{opacity:0;transform:translate3d(44px,0,0) scale(.985) rotateY(-4deg)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1) rotateY(0)}
+}
+@keyframes slideOut{
+  to{opacity:0;transform:translate3d(-44px,0,0) scale(.985) rotateY(4deg)}
+}
+@keyframes slideInBack{
+  from{opacity:0;transform:translate3d(-44px,0,0) scale(.985) rotateY(4deg)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1) rotateY(0)}
+}
+@keyframes slideOutBack{
+  to{opacity:0;transform:translate3d(44px,0,0) scale(.985) rotateY(-4deg)}
+}
+.card.paused{filter:blur(8px) saturate(.7);pointer-events:none}
+
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  font-weight:700;
+  padding:5px 11px;
+  border-radius:99px;
+  background:color-mix(in srgb,var(--accent) 13%,transparent);
+  color:color-mix(in srgb,var(--accent) 90%,var(--text));
+  margin-bottom:12px;
+}
+.tag.wide{flex:1 1 100%;white-space:normal;line-height:1.35;border-radius:12px}
+
+.q{
+  font-size:calc(19.5px * var(--fs,1));
+  line-height:1.42;
+  font-weight:700;
+  margin:2px 0 18px;
+  letter-spacing:-.01em;
+  white-space:pre-line;
+}
+
+/* Options */
+.opts{display:grid;gap:10px}
+.opt{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  width:100%;
+  padding:13.5px 14px;
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  background:var(--card-2);
+  color:var(--text);
+  font:600 calc(15.5px * var(--fs,1))/1.35 inherit;
+  cursor:pointer;
+  overflow:hidden;
+  opacity:0;
+  animation:optIn .38s var(--ease-out) forwards;
+  animation-delay:calc(var(--i)*48ms + 60ms);
+  transition:transform .18s var(--ease-spring),border-color .22s var(--ease-out),background-color .22s var(--ease-out),box-shadow .22s var(--ease-out),opacity .25s;
+}
+@keyframes optIn{
+  from{opacity:0;transform:translate3d(0,11px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+.opt:hover{
+  border-color:color-mix(in srgb,var(--accent) 55%,var(--line));
+  background:color-mix(in srgb,var(--accent) 5%,var(--card));
+  transform:translateY(-1px);
+  box-shadow:var(--shadow-sm);
+}
+.opt:active{transform:scale(.975)}
+.opt .l{
+  flex:none;
+  width:30px;
+  height:30px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  font-size:13.5px;
+  background:var(--card);
+  border:1px solid var(--line);
+  transition:background-color .22s,color .22s,border-color .22s,transform .22s var(--ease-spring);
+}
+.opt .mk{margin-left:auto;width:24px;height:24px;flex:none}
+.opt .mk path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30}
+.opt .mk circle{fill:transparent;transition:fill .2s}
+.opt.sel{
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 12%,var(--card));
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent);
+}
+.opt.sel .l{background:var(--accent);color:#fff;border-color:var(--accent);transform:scale(1.06)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);animation:optIn .08s forwards,pulseOk .65s var(--ease-out)}
+.opt.ok .mk circle{fill:var(--ok)}
+.opt.ok .mk path{animation:draw .38s .12s var(--ease-out) forwards}
+.opt.ok .l{background:var(--ok);color:#fff;border-color:var(--ok);transform:scale(1.06)}
+.opt.bad{border-color:var(--bad);background:var(--badbg);animation:optIn .08s forwards,shake .45s var(--ease-out)}
+.opt.bad .mk circle{fill:var(--bad)}
+.opt.bad .mk path{animation:draw .38s .12s var(--ease-out) forwards}
+.opt.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.dim{opacity:.5!important}
+.opt.gone{opacity:.14!important;pointer-events:none;transform:scale(.96);filter:grayscale(1)}
+
+.ripple{
+  position:absolute;
+  border-radius:50%;
+  background:var(--accent);
+  opacity:.24;
+  transform:scale(0);
+  animation:rip .58s var(--ease-out) forwards;
+  pointer-events:none;
+}
+@keyframes rip{to{transform:scale(1.1);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pulseOk{
+  0%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}
+  100%{box-shadow:0 0 0 13px rgba(22,163,74,0)}
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-8px)}
+  40%{transform:translateX(7px)}
+  60%{transform:translateX(-5px)}
+  80%{transform:translateX(3px)}
+}
+
+/* Smooth grid-based explanation accordion */
+.exp{
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0;
+  margin-top:0;
+  transition:grid-template-rows .4s var(--ease-out),opacity .32s var(--ease-out),margin-top .35s var(--ease-out);
+}
+.exp>div{overflow:hidden}
+.exp.show{grid-template-rows:1fr;opacity:1;margin-top:14px}
+.exp.show>div{
+  padding:13px 15px;
+  border-radius:15px;
+  background:color-mix(in srgb,var(--accent) 9%,var(--card-2));
+  border-left:4px solid var(--accent);
+  font-size:14.2px;
+  line-height:1.52;
+}
+
+/* Primary & Secondary CTA Buttons */
+.next{
+  margin-top:16px;
+  width:100%;
+  border:0;
+  border-radius:16px;
+  padding:14.5px 16px;
+  font:800 15.5px/1.15 inherit;
+  color:#fff;
+  background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 82%,var(--accent2) 18%));
+  box-shadow:0 10px 22px -12px color-mix(in srgb,var(--accent) 68%,transparent);
+  cursor:pointer;
+  transform:translateY(16px);
+  opacity:0;
+  pointer-events:none;
+  transition:transform .25s var(--ease-spring),opacity .28s var(--ease-out),box-shadow .25s,filter .2s;
+}
+.next.show{transform:translateY(0);opacity:1;pointer-events:auto}
+.next:hover{filter:brightness(1.04);box-shadow:0 14px 26px -12px color-mix(in srgb,var(--accent) 75%,transparent)}
+.next:active{transform:scale(.972)}
+.next:disabled{opacity:.42;pointer-events:none;box-shadow:none}
+.row{display:flex;gap:10px}
+.row .next{transform:none;opacity:1;pointer-events:auto;margin-top:0}
+.row .alt,.next.alt{
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.row .alt:hover,.next.alt:hover{
+  background:var(--card-2);
+  border-color:color-mix(in srgb,var(--accent) 40%,var(--line));
+  filter:none;
+  box-shadow:var(--shadow-md);
+}
+
+/* Toast */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(86px + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%,26px) scale(.94);
+  opacity:0;
+  pointer-events:none;
+  background:var(--text);
+  color:var(--bg);
+  padding:10px 18px;
+  border-radius:99px;
+  font-weight:700;
+  font-size:13.5px;
+  box-shadow:var(--shadow-lg);
+  transition:transform .34s var(--ease-spring),opacity .26s var(--ease-out);
+  z-index:110;
+  max-width:calc(100vw - 32px);
+  text-align:center;
+}
+.toast.show{transform:translate(-50%,0) scale(1);opacity:1}
+
+/* Result screen */
+.score{position:relative;width:206px;height:206px;margin:18px auto 22px;filter:drop-shadow(0 12px 24px color-mix(in srgb,var(--accent) 22%,transparent))}
+.score svg{transform:rotate(-90deg);width:100%;height:100%}
+.score circle{fill:none;stroke-width:14}
+.score .bg{stroke:var(--line)}
+.score .fg{
+  stroke:var(--accent);
+  stroke-linecap:round;
+  stroke-dasharray:553;
+  stroke-dashoffset:553;
+  transition:stroke-dashoffset 1.35s var(--ease-out);
+}
+.score div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.score b{font-size:48px;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.score small{color:var(--muted);font-weight:700;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:8px 0 18px}
+.stats:empty{display:none}
+.stat{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px 8px;
+  text-align:center;
+  box-shadow:var(--shadow-sm);
+  animation:cardRise .45s var(--ease-out) both;
+}
+.stat b{display:block;font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:700}
+
+#result{padding-bottom:218px}
+#result .ract{
+  position:fixed;
+  left:50%;
+  right:auto;
+  top:auto;
+  bottom:0;
+  width:min(560px,100%);
+  transform:translateX(-50%);
+  z-index:30;
+  background:var(--glass);
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  border-top:1px solid var(--line);
+  padding:11px 16px calc(12px + env(safe-area-inset-bottom,0px));
+  margin:0;
+  box-shadow:0 -12px 30px -18px rgba(0,0,0,.28);
+  flex-wrap:wrap;
+}
+#result .ract #drillW,#result .ract #drillU{flex:1 1 46%;padding:12px 8px;font-size:14px}
+#result .ract #drillW[hidden],#result .ract #drillU[hidden]{display:none}
+
+/* Goal & Streak Banner */
+#resume:empty{display:none}
+#resume .gl{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--card))}
+#resume .row{flex:0 0 auto}
+#resume .next{padding:10px 13px;font-size:13.5px}
+.gl{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:19px;
+  padding:14px 16px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow-sm);
+}
+.gl b{display:block;font-size:16.5px;letter-spacing:-.01em}
+.gl span{font-size:13px;color:var(--muted)}
+.gb{flex:0 0 36%;height:9px;border-radius:99px;background:var(--line);overflow:hidden}
+.gb div{
+  height:100%;
+  background:linear-gradient(90deg,#f97316,#f59e0b);
+  border-radius:99px;
+  box-shadow:0 0 10px rgba(249,115,22,.4);
+  transition:width .9s var(--ease-out);
+}
+
+/* Confetti */
+.conf{position:fixed;top:-14px;width:9px;height:14px;border-radius:3px;z-index:100;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(106vh) rotate(720deg);opacity:.85}}
+
+/* Misc components */
+.lang{display:none}.lang.on{display:inline-flex}
+.dh{font-size:14.5px;font-weight:800;margin:22px 0 9px;letter-spacing:-.005em;color:var(--text)}
+.ar{display:grid;grid-template-columns:1fr 80px 42px;gap:10px;align-items:center;font-size:13.5px;padding:7px 0}
+.ab{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.ab div{height:100%;border-radius:99px;animation:grow .9s var(--ease-out)}
+@keyframes grow{from{width:0!important}}
+.ar em{font-style:normal;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.rv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rb{
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--text);
+  border-radius:18px;
+  padding:15px;
+  font:700 14.5px inherit;
+  cursor:pointer;
+  text-align:left;
+  box-shadow:var(--shadow-sm);
+  transition:transform .2s var(--ease-spring),border-color .22s,box-shadow .22s;
+}
+.rb:hover:not(:disabled){border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.rb:active{transform:scale(.965)}
+.rb:disabled{opacity:.45;cursor:default}
+.rb b{display:block;font-size:27px;color:var(--accent2);margin-bottom:2px;font-variant-numeric:tabular-nums}
+.rb.wide{grid-column:1 / -1}
+.hint{color:var(--muted);font-size:13.5px;line-height:1.45;margin:0}
+
+/* Quiz Tools */
+.tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.tools .tag{margin:0}
+.tl{display:flex;gap:6px}
+.tb{
+  border:1px solid var(--line);
+  background:var(--card-2);
+  color:var(--text);
+  border-radius:11px;
+  height:34px;
+  padding:0 10px;
+  font:700 12.5px inherit;
+  cursor:pointer;
+  transition:transform .18s var(--ease-spring),border-color .2s,background-color .2s;
+}
+.tb:hover:not(:disabled){border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.tb:active{transform:scale(.9)}
+.tb:disabled{opacity:.4;cursor:default}
+.tb.on{background:#f59e0b;color:#fff;border-color:#f59e0b}
+.bm svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.bm.on{color:var(--accent2);border-color:var(--accent2);background:color-mix(in srgb,var(--accent2) 10%,transparent)}
+.bm.on svg{fill:currentColor;animation:bounce .5s var(--ease-spring)}
+
+/* Subject Cards */
+.sc{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  text-align:left;
+  border:1.5px solid var(--line);
+  background:var(--card);
+  color:var(--text);
+  border-radius:17px;
+  padding:14px 16px;
+  font:700 15.5px/1.3 inherit;
+  cursor:pointer;
+  margin-bottom:10px;
+  box-shadow:var(--shadow-sm);
+  opacity:0;
+  animation:optIn .38s var(--ease-out) forwards;
+  animation-delay:calc(var(--i,0)*42ms);
+  transition:transform .2s var(--ease-spring),border-color .22s,background-color .22s,box-shadow .22s;
+}
+.sc:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.sc small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;margin-top:3px}
+.sc.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
+.sc:active{transform:scale(.975)}
+.sc em{font-style:normal;font-weight:800;font-size:13px;color:var(--accent);white-space:nowrap}
+.sc.lk{opacity:.58!important;filter:grayscale(.65)}
+.sc.shake{animation:optIn .01s forwards,shake .45s var(--ease-out)}
+.crumb{border:0;background:none;color:var(--accent);font:700 13.5px inherit;padding:6px 0;cursor:pointer;transition:opacity .2s}
+.crumb:hover{opacity:.8}
+
+/* Segmented controls */
+.seg{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:5px;
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  padding:4px;
+  border-radius:15px;
+}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.seg.five{grid-template-columns:repeat(5,1fr)}
+.seg button{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  border-radius:11px;
+  padding:10px 6px;
+  font:700 13px inherit;
+  cursor:pointer;
+  transition:background-color .24s var(--ease-out),color .22s,transform .16s var(--ease-spring),box-shadow .24s;
+}
+.seg button:hover{color:var(--text)}
+.seg button:active{transform:scale(.95)}
+.seg button.on{
+  background:var(--accent);
+  color:#fff;
+  box-shadow:0 4px 12px -4px color-mix(in srgb,var(--accent) 60%,transparent);
+}
+
+/* Inputs & Selects */
+.tsr{
+  width:100%;
+  padding:12px 14px;
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  background:var(--card);
+  color:var(--text);
+  font:600 14.5px/1.35 inherit;
+  margin:0 0 10px;
+  transition:border-color .2s,box-shadow .2s,background-color .2s;
+}
+.tsr:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent);
+}
+
+/* Floating Bottom Tab Bar */
+.tabs{
+  display:none;
+  position:fixed;
+  left:50%;
+  bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);
+  width:min(420px,calc(100vw - 24px));
+  z-index:40;
+  background:var(--glass-card);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:6px;
+  box-shadow:var(--shadow-lg);
+  justify-content:space-between;
+  gap:4px;
+}
+body.inhome .tabs,body:has(#home.screen.on) .tabs{display:flex}
+.tabs button{
+  flex:1;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font:700 11.5px/1 inherit;
+  display:grid;
+  gap:3px;
+  justify-items:center;
+  padding:8px 6px;
+  border-radius:18px;
+  cursor:pointer;
+  transition:color .22s,background-color .26s var(--ease-out),transform .2s var(--ease-spring);
+}
+.tabs button:active{transform:scale(.93)}
+.tabs button i{font-style:normal;font-size:18px;transition:transform .28s var(--ease-spring)}
+.tabs button.on{
+  color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 13%,transparent);
+}
+.tabs button.on i{transform:translateY(-1px) scale(1.12)}
+
+#home:not([data-tab='exams']) #modes,#home:not([data-tab='exams']) h1,#home:not([data-tab='exams']) .sub{display:none}
+#home[data-tab='rev'] #goal{display:none}
+#home[data-tab='exams'] .tabp,#home[data-tab='rev'] .tabp[data-p='prog'],#home[data-tab='prog'] .tabp[data-p='rev']{display:none}
+.tabp{animation:fadeUp .32s var(--ease-out) both}
+
+/* Sticky Quiz & Exam Bars (frosted glass) */
+#quiz .top,#exam .top{
+  position:sticky;
+  top:0;
+  z-index:12;
+  background:var(--glass);
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  margin:0 -16px;
+  padding:10px 16px;
+  border-bottom:1px solid var(--line-soft);
+}
+#quiz .bar,#exam .bar{position:sticky;top:74px;z-index:11;margin:0 0 10px}
+#next{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:10;box-shadow:0 12px 26px -12px rgba(0,0,0,.38)}
+#go{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:10;box-shadow:0 12px 26px -12px color-mix(in srgb,var(--accent) 55%,rgba(0,0,0,.3))}
+
+/* Review items & accordions */
+.rvi{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:5px solid var(--line);
+  border-radius:15px;
+  margin:9px 0;
+  padding:11px 13px;
+  box-shadow:var(--shadow-sm);
+}
+.rvi.ok{border-left-color:var(--ok)}
+.rvi.bad{border-left-color:var(--bad)}
+.rvi.sk{border-left-color:#f59e0b}
+.rvi summary{cursor:pointer;font-weight:700;line-height:1.38}
+.rvb{margin-top:8px;font-size:14px;line-height:1.52}
+.rvb p{margin:6px 0 0;color:var(--muted)}
+.grp{border:1px solid var(--line);border-radius:17px;padding:10px 13px;margin:10px 0;background:var(--card);box-shadow:var(--shadow-sm)}
+.grp>summary{cursor:pointer;font-weight:800}
+
+/* Exam strip & nav */
+.xnav{display:flex;gap:8px;margin-top:12px}
+.xnav .next{margin:0;flex:1;padding:13px 6px}
+.xnav .on{background:#f59e0b;color:#fff;border-color:#f59e0b}
+
+/* Bottom Sheet Modal with smooth enter & exit */
+.sheet{
+  position:fixed;
+  inset:0;
+  background:rgba(9,12,24,0);
+  backdrop-filter:blur(0px);
+  -webkit-backdrop-filter:blur(0px);
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  z-index:85;
+  transition:background-color .28s var(--ease-out),backdrop-filter .28s var(--ease-out);
+}
+.sheet.on{
+  display:flex;
+  background:rgba(9,12,24,.48);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+}
+.sheet>div{
+  position:relative;
+  background:var(--card);
+  width:100%;
+  max-width:560px;
+  border-radius:26px 26px 0 0;
+  padding:22px 18px calc(20px + env(safe-area-inset-bottom,0px));
+  max-height:82vh;
+  overflow:auto;
+  box-shadow:0 -16px 46px -12px rgba(0,0,0,.38);
+  animation:sheetSlideUp .34s var(--ease-spring) both;
+}
+.sheet>div::before{
+  content:"";
+  display:block;
+  width:40px;
+  height:4px;
+  border-radius:99px;
+  background:var(--line);
+  margin:-8px auto 14px;
+}
+.sheet.closing{
+  background:rgba(9,12,24,0);
+  backdrop-filter:blur(0px);
+}
+.sheet.closing>div{
+  animation:sheetSlideDown .22s cubic-bezier(.4,0,1,1) forwards;
+}
+@keyframes sheetSlideUp{
+  from{opacity:.4;transform:translate3d(0,100%,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes sheetSlideDown{
+  to{opacity:0;transform:translate3d(0,100%,0)}
+}
+
+.sq{font-size:17px;font-weight:700;margin:0 0 14px}
+.leg{color:var(--muted);font-size:13px;margin:10px 0;line-height:1.45}
+.pg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.pg button{
+  aspect-ratio:1;
+  border-radius:12px;
+  border:1.5px solid var(--line);
+  background:var(--card-2);
+  color:var(--text);
+  font:700 14px inherit;
+  cursor:pointer;
+  transition:transform .16s var(--ease-spring),background-color .2s;
+}
+.pg button:active{transform:scale(.9)}
+.pg .ans{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pg .mrk{background:#f59e0b;color:#fff;border-color:#f59e0b}
+.pg .vis{border-color:var(--bad)}
+.pg .cur{outline:3px solid var(--text);outline-offset:1px}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ta{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px 13px;margin:8px 0;box-shadow:var(--shadow-sm)}
+.tn{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.tn em{font-style:normal;font-size:11.5px;padding:2px 9px;border-radius:99px;background:var(--line);white-space:nowrap}
+.tn em.bad{background:var(--badbg);color:var(--bad)}
+.tn em.mid{background:var(--warnbg);color:var(--warn)}
+.tn em.ok{background:var(--okbg);color:var(--ok)}
+.tb2{display:flex;height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.tb2 i{display:block;height:100%}
+.tb2 .g{background:var(--ok)}.tb2 .r{background:var(--bad)}
+.ta small{color:var(--muted)}
+.ins{margin:8px 0;padding-left:18px;line-height:1.55;font-size:14.2px}
+
+.strip{display:flex;gap:6px;overflow-x:auto;padding:6px 2px;position:sticky;top:88px;z-index:8;background:var(--bg);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+#exam .xnavs{position:sticky;top:83px;z-index:9;background:var(--bg)}
+#exam .xnavs .strip{position:static;top:auto}
+.parts{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.parts::-webkit-scrollbar{display:none}
+.parts[hidden]{display:none}
+.parts button{flex:none;max-width:200px;border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:6px 10px;font:700 12.5px/1.25 inherit;cursor:pointer;text-align:left;transition:border-color .2s,background-color .2s}
+.parts button small{display:block;color:var(--muted);font-weight:700;margin-top:1px}
+.parts button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--card))}
+.parts button.on small{color:var(--accent)}
+.strip button{flex:none;width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font:700 13px inherit;cursor:pointer;transition:transform .15s var(--ease-spring),background-color .2s}
+.strip button:active{transform:scale(.9)}
+.strip .ans,.strip .amk,.pg .amk{background:var(--accent);color:#fff;border-color:var(--accent)}
+.strip .mrk{background:#f59e0b;color:#fff;border-color:#f59e0b}
+.strip .amk,.pg .amk{box-shadow:inset 0 0 0 3px #f59e0b}
+.strip .vis{border-color:var(--bad)}
+.strip .cur{outline:3px solid var(--text);outline-offset:1px}
+
+.xact{
+  position:sticky;
+  bottom:calc(8px + env(safe-area-inset-bottom,0px));
+  background:var(--glass);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  padding:8px 0;
+  z-index:9;
+  margin-top:12px;
+  border-radius:18px;
+}
+.xrow{display:flex;gap:8px}
+.xrow .next{margin:0;flex:1;padding:13px 6px;font-size:14.5px}
+.xrow.s{margin-top:8px}
+.xrow.s .next{font-size:12.5px;padding:10px 4px}
+.xrow .on{background:#f59e0b;color:#fff;border-color:#f59e0b}
+
+.fch{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.fch button{border:1px solid var(--line);background:var(--card-2);color:var(--text);border-radius:99px;padding:6px 12px;font:700 12.5px inherit;cursor:pointer;transition:all .2s}
+.fch .on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sq1{display:inline-block;width:12px;height:12px;border-radius:4px;border:1.5px solid var(--line);vertical-align:-1px;margin-right:3px}
+.sq1.ans{background:var(--accent);border-color:var(--accent)}
+.sq1.mrk{background:#f59e0b;border-color:#f59e0b}
+.sq1.amk{background:var(--accent);border-color:#f59e0b}
+.sq1.vis{border-color:var(--bad)}
+
+.pnav{
+  position:sticky;
+  bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  z-index:10;
+  display:flex;
+  gap:8px;
+  margin-top:16px;
+  background:var(--glass);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  padding:6px 0;
+  border-radius:18px;
+}
+.pnav .next{margin:0}
+.pnav #prevq{flex:1}
+.pnav #next{position:static;box-shadow:none;flex:2}
+
+.qpaper{
+  display:block;
+  width:100%;
+  margin:0 0 8px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--text);
+  border-radius:13px;
+  padding:9px 12px;
+  font:800 13.5px inherit;
+  cursor:pointer;
+  text-align:left;
+  box-shadow:var(--shadow-sm);
+  transition:border-color .2s,background-color .2s;
+}
+.qpaper:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.sure{display:flex;gap:8px;margin-top:12px}
+.sure[hidden]{display:none}
+.sure button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:9px;font:800 13.5px inherit;cursor:pointer;transition:all .2s}
+.sure button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.qplist{display:flex;flex-direction:column;gap:8px}
+.qpitem{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card-2);color:var(--text);border-radius:14px;padding:11px 13px;font:inherit;cursor:pointer}
+.qpitem b{display:block;font-size:12.5px;color:var(--muted)}
+.qpitem p{margin:6px 0 0;white-space:pre-line;font-weight:700;line-height:1.35}
+.qpitem .qpo{font-size:13.5px;font-weight:600;color:var(--muted);margin-top:4px}
+.qpitem .qpo.on{color:var(--accent)}
+.opt .ot{flex:1}
+.opt .cx{flex:none;width:34px;height:34px;margin:-4px -4px -4px 0;border-radius:10px;display:grid;place-items:center;color:var(--muted);font-weight:800}
+.opt.cut{opacity:.45}
+.opt.cut .ot{text-decoration:line-through}
+.opt.cut .cx{background:var(--card);color:var(--text)}
+.qpo.cut{text-decoration:line-through;opacity:.55}
+.qpitem.cur{outline:2px solid var(--accent)}
+.weak{margin-top:14px}
+.weak small{display:block;font-weight:700;opacity:.85;margin-top:2px}
+.mock{margin:0 0 12px}
+.pt{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.pt b{display:block;font-size:14.5px}
+.pt span{color:var(--muted);font-size:12.5px;font-weight:700}
+.pt em{font-style:normal;font-weight:800}
+
+@media (max-width:420px){
+  .app{padding:14px 12px 104px}
+  #quiz .top,#exam .top{margin:0 -12px;padding:8px 12px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* Keep floating tab dock visible on both Home tabs and dedicated Phase 6 screen */
+body:has(#p6hub.screen.on) .tabs{display:flex}
+#home:not([data-tab='exams']) .qbank-card{display:none}
+
+/* Separate Phase 6 workspace styling */
+#p6hub{padding-bottom:118px}
+.p6-hero{
+  margin:14px 0 16px;
+  padding:22px 20px;
+  border-radius:24px;
+  color:#fff;
+  background:linear-gradient(135deg,#6d28d9 0%,#4f46e5 55%,#2563eb 100%);
+  box-shadow:0 18px 38px -16px rgba(79,70,229,.55);
+  position:relative;
+  overflow:hidden;
+}
+.p6-hero::after{
+  content:"";
+  position:absolute;
+  right:-36px;
+  top:-36px;
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.26) 0%,transparent 70%);
+  pointer-events:none;
+}
+.p6-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border-radius:99px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.24);
+  margin-bottom:10px;
+}
+.p6-hero h1{
+  margin:0 0 6px;
+  font-size:28px;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:none!important;
+}
+.p6-hero p{
+  margin:0;
+  font-size:14px;
+  line-height:1.45;
+  color:rgba(255,255,255,.88);
+  max-width:92%;
+}
+.p6-sec-title{
+  font-size:12.5px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:22px 2px 10px;
+}
+.p6-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:11px;
+}
+.p6-tile{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+  gap:4px;
+  padding:16px 14px;
+  border-radius:20px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--text);
+  font:inherit;
+  cursor:pointer;
+  box-shadow:var(--shadow-sm);
+  position:relative;
+  overflow:hidden;
+  transition:transform .22s var(--ease-spring),border-color .22s,box-shadow .22s;
+}
+.p6-tile::after{
+  content:"";
+  position:absolute;
+  right:-22px;
+  bottom:-22px;
+  width:76px;
+  height:76px;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--tc,var(--accent)) 0%,transparent 70%);
+  opacity:.18;
+  transition:transform .35s var(--ease-out),opacity .3s;
+  pointer-events:none;
+}
+.p6-tile:hover{
+  transform:translateY(-2px);
+  border-color:color-mix(in srgb,var(--tc,var(--accent)) 45%,var(--line));
+  box-shadow:0 12px 26px -16px color-mix(in srgb,var(--tc,var(--accent)) 55%,rgba(16,21,40,.2));
+}
+.p6-tile:hover::after{transform:scale(1.4);opacity:.28}
+.p6-tile:active{transform:scale(.965)}
+.p6-ico{
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  font-size:19px;
+  background:color-mix(in srgb,var(--tc,var(--accent)) 14%,var(--card));
+  border:1px solid color-mix(in srgb,var(--tc,var(--accent)) 22%,transparent);
+  margin-bottom:4px;
+}
+.p6-tile b{font-size:14.5px;letter-spacing:-.01em;line-height:1.2}
+.p6-tile small{font-size:12px;color:var(--muted);line-height:1.3;font-weight:600}
+.p6-card{padding:16px}
+.p6-row-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.p6-goal-row{display:flex;gap:10px;align-items:center;margin-top:10px}
+.p6-goal-row .tsr{margin:0;flex:1}
+.p6-goal-row .next{margin:0;width:auto;padding:12px 18px;flex:none;transform:none;opacity:1;pointer-events:auto}
+#p6overview .stats{margin:0}
+#p6overview .stat{padding:13px 6px}
+#p6overview .stat b{font-size:19px}
+#p6plan .ab{height:9px;margin-bottom:7px}
+#p6plan .ab div{background:linear-gradient(90deg,#6d28d9,#3b6df0);border-radius:99px}
+#p6hub .next.alt.show,#p6hub .next.show{transform:none;opacity:1;pointer-events:auto}
+
+
+/* Phase 8 Syllabus Command Centre */
+#p8syllabus{padding-bottom:110px}
+.p8-pct-pill{
+  font-size:12.5px;
+  font-weight:800;
+  color:#0f766e;
+  background:color-mix(in srgb,#14b8a6 16%,var(--card));
+  border:1px solid color-mix(in srgb,#14b8a6 30%,transparent);
+  padding:4px 10px;
+  border-radius:99px;
+  font-variant-numeric:tabular-nums;
+}
+.p8-exam-pills{
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding:2px 0 6px;
+  scrollbar-width:none;
+}
+.p8-exam-pills::-webkit-scrollbar{display:none}
+.p8-exam-pills button{
+  flex:none;
+  border:1.5px solid var(--line);
+  background:var(--card);
+  color:var(--text);
+  border-radius:99px;
+  padding:8px 14px;
+  font:700 13px inherit;
+  cursor:pointer;
+  transition:all .2s var(--ease-out);
+}
+.p8-exam-pills button.on{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+  box-shadow:0 6px 14px -6px color-mix(in srgb,var(--accent) 60%,transparent);
+}
+.p8-mini-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+  font-weight:700;
+}
+.p8-mini-stats b{display:block;font-size:17px;color:var(--text);font-variant-numeric:tabular-nums}
+.p8-sub{margin-bottom:12px;padding:14px}
+.p8-sub-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:10px;
+}
+.p8-sub-head b{font-size:15.5px;letter-spacing:-.01em}
+.p8-sub-actions{display:flex;gap:6px;align-items:center}
+.p8-ch{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 10px;
+  border-radius:13px;
+  background:var(--card-2);
+  border:1px solid var(--line-soft);
+  margin-bottom:7px;
+  transition:border-color .2s,background-color .2s;
+}
+.p8-ch-name{flex:1;font-size:13.8px;font-weight:600;line-height:1.3}
+.p8-ch.is-done .p8-ch-name{text-decoration:line-through;opacity:.65}
+.p8-st{
+  flex:none;
+  border:0;
+  border-radius:99px;
+  padding:5px 10px;
+  font:800 11px/1 inherit;
+  cursor:pointer;
+  transition:transform .16s var(--ease-spring),background-color .2s;
+}
+.p8-st:active{transform:scale(.92)}
+.p8-st.s-not_started{background:var(--line);color:var(--muted)}
+.p8-st.s-in_progress{background:var(--warnbg);color:var(--warn)}
+.p8-st.s-completed{background:var(--okbg);color:var(--ok)}
+.p8-mini-btn{
+  flex:none;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--muted);
+  border-radius:9px;
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  font-size:12px;
+  cursor:pointer;
+}
+.p8-mini-btn:hover{border-color:var(--bad);color:var(--bad)}
+.p8-add-ch{display:flex;gap:7px;margin-top:9px}
+.p8-add-ch input{
+  flex:1;
+  border:1.5px solid var(--line);
+  border-radius:11px;
+  padding:8px 11px;
+  background:var(--card);
+  color:var(--text);
+  font:600 13px inherit;
+}
+.p8-add-ch button{
+  border:0;
+  border-radius:11px;
+  padding:8px 12px;
+  background:color-mix(in srgb,var(--accent) 14%,var(--card));
+  color:var(--accent);
+  font:800 13px inherit;
+  cursor:pointer;
+}
+#p8syllabus .next.show{transform:none;opacity:1;pointer-events:auto}
+
+
+/* Batch 1: Exam Countdown & Syllabus Practice button */
+#cdCard{margin-bottom:14px}
+#home:not([data-tab='exams']) #cdCard{display:none}
+.cd-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 15px;
+  border-radius:17px;
+  border:1px solid var(--line);
+  background:var(--card);
+  box-shadow:var(--shadow-sm);
+  cursor:pointer;
+  transition:border-color .2s,transform .18s var(--ease-spring),box-shadow .2s;
+}
+.cd-bar:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.cd-bar:active{transform:scale(.98)}
+.cd-bar b{display:block;font-size:14px;letter-spacing:-.01em}
+.cd-bar span{font-size:12.5px;color:var(--muted)}
+.cd-pill{
+  flex:none;
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 12%,var(--card));
+  border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);
+  padding:5px 11px;
+  border-radius:99px;
+  font-variant-numeric:tabular-nums;
+}
+.p8-prac-btn{
+  flex:none;
+  border:0;
+  background:color-mix(in srgb,var(--accent) 14%,var(--card));
+  color:var(--accent);
+  border-radius:9px;
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  cursor:pointer;
+  transition:transform .15s var(--ease-spring),background-color .2s;
+}
+.p8-prac-btn:hover{background:var(--accent);color:#fff}
+.p8-prac-btn:active{transform:scale(.9)}
+#sndBtn.muted{opacity:.55}
+
+
+/* Batch 2: Bookmark Browser */
+#bmBrowser{padding-bottom:110px}
+#bmBrowser .next.show{transform:none;opacity:1;pointer-events:auto}
+.bm-card{padding:14px;margin-bottom:10px}
+.bm-card details summary{cursor:pointer;list-style:none;font-weight:700;font-size:14.5px;line-height:1.38}
+.bm-card details summary::-webkit-details-marker{display:none}
+.bm-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:11.5px;color:var(--muted);font-weight:700}
+.bm-tag{padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--accent) 13%,var(--card));color:var(--accent)}
+.bm-ans{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--okbg);border-left:4px solid var(--ok);font-size:13.5px;line-height:1.45}
+.bm-exp{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.45}
+.bm-empty{text-align:center;padding:24px 16px;color:var(--muted)}
+
+
+/* Speed & UX wins */
+#home:not([data-tab='exams']) #quickStartBtn{display:none}
+.qs-btn{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  margin:0 0 14px;
+  padding:13px 16px;
+  border:0;
+  border-radius:18px;
+  color:#fff;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 72%,var(--accent2) 28%));
+  box-shadow:0 12px 26px -14px color-mix(in srgb,var(--accent) 72%,transparent);
+  transition:transform .2s var(--ease-spring),box-shadow .2s,filter .2s;
+}
+.qs-btn:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 16px 30px -14px color-mix(in srgb,var(--accent) 80%,transparent)}
+.qs-btn:active{transform:scale(.975)}
+.qs-btn b{display:block;font-size:15px;letter-spacing:-.01em}
+.qs-btn small{display:block;font-size:12px;opacity:.88;font-weight:600;margin-top:2px}
+.qs-arrow{font-style:normal;font-weight:800;font-size:13.5px;white-space:nowrap;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.18)}
+#autoAdvBtn{opacity:.55}
+#autoAdvBtn.on{opacity:1;border-color:var(--accent2);color:var(--accent2);background:color-mix(in srgb,var(--accent2) 12%,var(--card))}
+
+
+/* === MPSI Mains 2026 PYQ === */
+.sc.pyq{border-left:3px solid #c2364a;background:linear-gradient(90deg,rgba(194,54,74,.07),transparent 65%)}
+.sc.pyq em{color:#c2364a;font-weight:700}
+.pyq-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 6px;border-radius:999px;background:rgba(194,54,74,.14);color:#c2364a;margin-left:6px;vertical-align:middle}
+
+/* === Unit Filter Bar === */
+.ufilter{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+.ufilter button{padding:6px 12px;border-radius:999px;border:1px solid var(--line,rgba(128,128,128,.28));background:var(--card,#fff);color:var(--ink,#1a1f2c);font-size:12.5px;font-weight:600;cursor:pointer}
+.ufilter button.on{background:#3b6df0;border-color:#3b6df0;color:#fff}
+.uf-hide{display:none!important}
+
+
+/* === Responsive Desktop Polish === */
+
+@media(min-width:900px){
+  body > .screen, main, .screen > *, #home, #subj, #p6hub, #p8syllabus, #bmBrowser, .app{max-width:960px}
+  #home .modes, .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+
+@media(min-width:900px){
+  .wrap,#home,#subj,#p6hub,#p8syllabus,#bmBrowser{max-width:960px!important}
+  #home .grid,#grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+  #home .grid .mcard,#grid .mcard{margin:0!important}
+  #quiz .wrap,#exam .wrap,#result .wrap{max-width:740px!important}
+}
+
+
+.qmat{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:.9em;line-height:1.4;border:1px solid var(--line,rgba(128,128,128,.28));border-radius:10px;overflow:hidden;display:table}
+.qmat th,.qmat td{padding:7px 9px;border:1px solid var(--line,rgba(128,128,128,.22));text-align:left;vertical-align:top}
+.qmat th{background:rgba(109,40,217,.10);font-weight:700}
+[data-theme="dark"] .qmat th{background:rgba(167,139,250,.16)}
+@media(max-width:480px){.qmat{font-size:.82em}.qmat th,.qmat td{padding:5px 6px}}
+
+/* === Built-in Install App Banner === */
+#pwaInstallBar{display:none;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9999;background:#1e293b;color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.28);gap:10px;align-items:center;max-width:92vw;font-family:inherit;font-size:13px}
+#pwaInstallBar.show{display:flex}
+#pwaInstallBar button.go{background:#3b6df0;color:#fff;border:0;padding:7px 14px;border-radius:999px;font-weight:700;cursor:pointer;white-space:nowrap}
+#pwaInstallBar button.x{background:transparent;color:#94a3b8;border:0;font-size:16px;cursor:pointer;padding:0 4px}
+
+/* === Subtle Background Prefetch Chip === */
+#pfChip{display:none;position:fixed;right:12px;bottom:12px;z-index:9990;background:rgba(15,23,42,.86);color:#e2e8f0;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:600;backdrop-filter:blur(6px);pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+#pfChip.show{display:inline-flex;align-items:center;gap:6px}
+</style><script>
+window.HPROF_UNIT1=window.HPROF_UNIT1||{A:new Array(500),PYQ:new Array(47),__stub:1};
+window.HPROF_UNIT2=window.HPROF_UNIT2||{A:new Array(615),PYQ:new Array(60),__stub:1};
+window.HPROF_UNIT3=window.HPROF_UNIT3||{A:new Array(815),PYQ:new Array(54),__stub:1};
+window.HPROF_UNIT4=window.HPROF_UNIT4||{A:new Array(900),PYQ:new Array(58),__stub:1};
+window.HPROF_UNIT5=window.HPROF_UNIT5||{A:new Array(810),PYQ:new Array(60),__stub:1};
+window.HPROF_UNIT6=window.HPROF_UNIT6||{A:new Array(896),PYQ:new Array(86),__stub:1};
+window.HPROF_UNIT7=window.HPROF_UNIT7||{A:new Array(814),PYQ:new Array(86),__stub:1};
+window.HPROF_UNIT8=window.HPROF_UNIT8||{A:new Array(732),PYQ:new Array(71),__stub:1};
+window.HPROF_WORLD1=window.HPROF_WORLD1||{A:new Array(110),PYQ:new Array(0),__stub:1};
+window.HPROF_WORLD2=window.HPROF_WORLD2||{A:new Array(686),PYQ:new Array(43),__stub:1};
+window.HPROF_UNIT10=window.HPROF_UNIT10||{A:new Array(800),PYQ:new Array(42),__stub:1};
+window.__hprofInflight={};
+window.__loadHprofUnit=function(globalName,fileName,cb){
+  if(window[globalName]&&!window[globalName].__stub){cb();return;}
+  if(window.__hprofInflight[fileName]){window.__hprofInflight[fileName].push(cb);return;}
+  window.__hprofInflight[fileName]=[cb];
+  var sc=document.createElement('script');
+  sc.src='./'+fileName;
+  sc.async=true;
+  sc.onload=function(){
+    var q=window.__hprofInflight[fileName]||[];
+    delete window.__hprofInflight[fileName];
+    q.forEach(function(fn){try{fn();}catch(e){console.error(e);}});
+  };
+  sc.onerror=function(){
+    delete window.__hprofInflight[fileName];
+    if(typeof toast==='function')toast('Failed to load '+fileName+' (check connection)');
+    else alert('Failed to load '+fileName+' — connect online once to cache this unit for offline use.');
+  };
+  document.head.appendChild(sc);
+};
+</script>
+</head><body><div id="pariksha-root"><div class="app">
+  <!-- HOME -->
+  <section class="screen on" id="home" data-tab="exams">
+    <div class="top"><b style="font-size:18px">Pariksha</b><span><button class='iconbtn' id='lgBtn' aria-label='Language'>हिं</button> <button class="iconbtn" id="themeBtn" aria-label="Toggle theme">◐</button></span></div>
+    <h1 data-i="h1">Pick your exam.<br>Practise like it counts.</h1>
+    <p class="sub" data-i="sub">Each mode has its own question style, timer and marking.</p>
+    <div id="goal"><div class="gl"><div><b>0 days streak</b><span>0 of 10 questions today</span></div><div class="gb"><div style="width:0%"></div></div></div></div>
+    <div id="cdCard"></div>
+    <button class="qs-btn" id="quickStartBtn" type="button"><span><b>⚡ Quick 10 Q Practice</b><small id="qsSub">Instant balanced drill · 1 tap to start</small></span><em class="qs-arrow">Start →</em></button>
+    <div id="resume"></div>
+    <div class="modes" id="modes"><button class="mode" data-k="rail" style="--c:#3b6df0"><i></i><b>Railway</b><span>Fast one-liners and calculation. Beat the clock.</span><div class="chips"><span class="chip">RRB Group D · NTPC</span><span class="chip">30 sec per question</span><span class="chip">Speed drills</span></div></button><button class="mode" data-k="mp" style="--c:#1f9d55"><i></i><b>MPESB</b><span>MP GK and Hindi-first questions with a language toggle.</span><div class="chips"><span class="chip">Patwari · Police · Group 4</span><span class="chip">हिन्दी + English</span><span class="chip">MP GK</span></div></button><button class="mode" data-k="psc" style="--c:#5b6fd1"><i></i><b>PSC</b><span>Statement-based, conceptual and deeper. Read carefully.</span><div class="chips"><span class="chip">MPPSC Prelims</span><span class="chip">Statement type</span><span class="chip">Detailed notes</span></div></button><button class="mode" data-k="mpsi" style="--c:#c2364a"><i></i><b>MPSI</b><span>Law, polity, MP GK, reasoning and Hindi for sub-inspector recruitment.</span><div class="chips"><span class="chip">MPESB Sub Inspector</span><span class="chip">Prelims · Locked</span><span class="chip">Mains · Open</span></div></button><button class="mode" data-k="v2ss" style="--c:#0f766e"><i></i><b>Varg 2 · Social Science</b><span>History, geography and political science for the Social Science teacher test.</span><div class="chips"><span class="chip">MPESB Secondary Teacher</span><span class="chip">100 questions</span><span class="chip">No negative marking</span></div></button><button class="mode" data-k="hprof" style="--c:#6d28d9"><i></i><b>History · Assistant Professor</b><span>Paper I is Madhya Pradesh and general studies. Paper II is History.</span><div class="chips"><span class="chip">MPPSC</span><span class="chip">Paper I · 50 Q</span><span class="chip">Paper II · 150 Q</span></div></button></div>
+    <div id="dash"></div>
+    <div class="card qbank-card" style="margin-top:16px;padding:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div><b style="font-size:16px">My Question Bank</b><div style="font-size:12px;color:var(--muted);margin-top:3px">Create and manage your own practice questions</div></div>
+        <button class="next show" type="button" id="openQManager" style="margin:0;opacity:1;transform:none">Manage questions</button>
+      </div>
+      <div id="customQSummary" style="font-size:12px;color:var(--muted);margin-top:10px">Your personal questions are saved on this device.</div>
+    </div>
+  </section>
+  <section class="screen" id="qmanager" style="padding-bottom:110px">
+      <div class="top"><button class="iconbtn" type="button" id="closeQManager">←</button><b>My Question Bank</b><button class="iconbtn" type="button" id="qExport">↓</button></div>
+      <p class="sub">Add your own questions to an exam and subject. They will appear in normal practice and tests.</p>
+      <div class="card" style="padding:14px;margin:12px 0">
+        <b id="qFormTitle">Add a question</b>
+        <input id="cqId" type="hidden">
+        <label class="dh" for="cqExam">Exam</label>
+        <select id="cqExam" class="tsr"><option value="rail">Railway</option><option value="mp">MPESB</option><option value="psc">PSC</option><option value="mpsi">MPSI</option><option value="v2ss">Varg 2 · Social Science</option><option value="hprof">History · Assistant Professor</option></select>
+        <label class="dh" for="cqSubject">Subject</label><input id="cqSubject" class="tsr" maxlength="80" placeholder="e.g. Indian Polity">
+        <label class="dh" for="cqStage">Stage / paper (if applicable)</label>
+        <select id="cqStage" class="tsr"><option value="pre">Prelims / Main</option><option value="main">Mains</option><option value="I">Paper I</option><option value="II">Paper II</option></select>
+        <label class="dh" for="cqChapter">Chapter / topic (optional)</label><input id="cqChapter" class="tsr" maxlength="100" placeholder="e.g. Fundamental Rights">
+        <label class="dh" for="cqDifficulty">Difficulty</label><select id="cqDifficulty" class="tsr"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
+        <label class="dh" for="cqQ">Question (English)</label><textarea id="cqQ" class="tsr" rows="3" maxlength="1200" placeholder="Write the question…"></textarea>
+        <label class="dh" for="cqQHi">Question (Hindi, optional)</label><textarea id="cqQHi" class="tsr" rows="2" maxlength="1200" placeholder="प्रश्न लिखें…"></textarea>
+        <div class="dh">Options (English)</div>
+        <input id="cqO0" class="tsr" placeholder="Option A"><input id="cqO1" class="tsr" placeholder="Option B"><input id="cqO2" class="tsr" placeholder="Option C"><input id="cqO3" class="tsr" placeholder="Option D">
+        <div class="dh">Options (Hindi, optional)</div>
+        <input id="cqH0" class="tsr" placeholder="विकल्प A"><input id="cqH1" class="tsr" placeholder="विकल्प B"><input id="cqH2" class="tsr" placeholder="विकल्प C"><input id="cqH3" class="tsr" placeholder="विकल्प D">
+        <label class="dh" for="cqAnswer">Correct answer</label><select id="cqAnswer" class="tsr"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+        <label class="dh" for="cqExplain">Explanation (English)</label><textarea id="cqExplain" class="tsr" rows="3" maxlength="2000" placeholder="Explain why the answer is correct…"></textarea>
+        <label class="dh" for="cqExplainHi">Explanation (Hindi, optional)</label><textarea id="cqExplainHi" class="tsr" rows="2" maxlength="2000" placeholder="व्याख्या…"></textarea>
+        <div style="display:flex;gap:8px;margin-top:12px"><button class="next show" type="button" id="cqSave" style="flex:1;opacity:1;transform:none">Save question</button><button class="next alt show" type="button" id="cqCancel" style="flex:1;opacity:1;transform:none">Clear</button></div>
+        <p class="leg">All four options and one correct answer are required. Questions are stored only in this browser.</p>
+      </div>
+      <div class="dh">Saved questions <span id="cqCount" style="color:var(--muted);font-size:13px"></span></div>
+      <input id="cqSearch" class="tsr" placeholder="Search your questions…">
+      <div id="cqList"></div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="next alt show" type="button" id="qImport" style="flex:1;opacity:1;transform:none">Import JSON</button><button class="next alt show" type="button" id="qExport2" style="flex:1;opacity:1;transform:none">Export JSON</button></div>
+      <div class="card" style="padding:14px;margin-top:14px">
+        <b>Bulk import from Excel / CSV</b>
+        <p class="leg">Fill the template in Excel or Google Sheets, save it as CSV UTF-8, then import it here. Preview and validation happen before anything is saved.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="next alt show" type="button" id="csvTemplate" style="flex:1;opacity:1;transform:none">↓ Download CSV template</button>
+          <button class="next show" type="button" id="csvChoose" style="flex:1;opacity:1;transform:none">↑ Choose CSV file</button>
+        </div>
+        <input id="csvFile" type="file" accept=".csv,text/csv" hidden>
+        <div id="csvPreview" style="margin-top:12px"></div>
+        <button class="next show" type="button" id="csvImport" disabled style="width:100%;margin-top:10px">Import valid questions</button>
+      </div>
+      <input id="qImportFile" type="file" accept="application/json,.json" hidden>
+    </section>
+  <!-- SUBJECTS -->
+  <section class='screen' id='subj'>
+    <div class='top'><button class='iconbtn' id='sback' aria-label='Back'>←</button><b id='sname'></b></div>
+    <h1 data-i='ch'>Choose a subject</h1>
+    <p class='sub' data-i='ch2'>Every exam has its own subjects and its own questions.</p>
+    <div id='stg'></div>
+    <input id='tsr' class='tsr' hidden><div id='slist'></div>
+    <div class='dh' data-i='tm'>Timer</div>
+    <div class='seg' id='seg'><button data-t='q' class='on' data-i='tq'>Per question</button><button data-t='t' data-i='tt'>Whole test</button><button data-t='o' data-i='to'>No timer</button></div>
+    <div class='dh' id='cnt_h'>Number of questions</div><div class='seg five' id='cntseg'><button data-c='10'>10</button><button data-c='25' class='on'>25</button><button data-c='50'>50</button><button data-c='100'>100</button><button data-c='0'>All</button></div>
+    <input id='cnum' class='tsr' type='number' inputmode='numeric' min='1' max='500' placeholder='Or type your own number of questions' style='margin:10px 0 0'>
+    <div class='dh' id='pool_h'>Question pool</div><div class='seg' id='poolseg'><button data-p='n' class='on'>New only</button><button data-p='w'>Mistakes</button><button data-p='a'>All</button></div>
+    <p class='leg' id='poolinfo'></p><button class='crumb' id='rstSeen'>Reset attempted history</button>
+    <div class='dh' id='sty_h'>Test style</div><div class='seg two' id='sty'><button data-s='p' class='on'>Practice · instant answers</button><button data-s='x'>Exam · submit at end</button></div>
+    <button class='next show' id='go' data-i='go' style='margin-top:22px'>Start practice</button>
+  </section>
+
+  <!-- PHASE 5: SMART TEST BUILDER -->
+  <section class="screen" id="p5builder" style="padding-bottom:110px">
+    <div class="top"><button class="iconbtn" type="button" id="p5back">←</button><b>Smart Test Builder</b><button class="iconbtn" type="button" id="p5analyticsTop">📊</button></div>
+    <h1>Build your test</h1><p class="sub">Choose an exam, topic range and test conditions.</p>
+    <div class="card" style="padding:16px">
+      <label class="dh" for="p5exam">Exam</label><select class="tsr" id="p5exam"></select>
+      <label class="dh" for="p5subject">Subject</label><select class="tsr" id="p5subject"></select>
+      <label class="dh" for="p5chapter">Chapter / topic</label><select class="tsr" id="p5chapter"></select>
+      <div class="dh">Advanced question filter</div><select class="tsr" id="p6filter"><option value="all">All matching questions</option><option value="unseen">Unseen questions only</option><option value="mistakes">Previously incorrect</option><option value="due">Due for revision</option><option value="bookmarked">Bookmarked questions</option><option value="hi">Hindi available (हिन्दी)</option></select><input class="tsr" id="p6keyword" placeholder="Optional keyword in question or chapter">
+      <div class="dh">Number of questions</div><div class="seg five" id="p5count"><button data-n="10" class="on">10</button><button data-n="25">25</button><button data-n="50">50</button><button data-n="100">100</button><button data-n="custom">Custom</button></div>
+      <input class="tsr" id="p5customN" type="number" min="1" max="500" placeholder="Custom question count" hidden>
+      <div class="dh">Difficulty</div><div class="seg" id="p5difficulty"><button data-d="all" class="on">All</button><button data-d="Easy">Easy</button><button data-d="Medium">Medium</button><button data-d="Hard">Hard</button></div>
+      <div class="dh">Timer</div><div class="seg two" id="p5timed"><button data-t="0" class="on">Untimed</button><button data-t="1">Timed</button></div>
+      <input class="tsr" id="p5minutes" type="number" min="1" max="600" value="30" placeholder="Duration in minutes" hidden>
+      <label class="dh" for="p5negative">Negative marking per wrong answer</label><input class="tsr" id="p5negative" type="number" min="0" max="10" step="0.05" value="0.25">
+      <p class="hint" id="p5available"></p><button class="next show" id="p5start" style="width:100%;margin-top:14px">Start test</button>
+    </div>
+  </section>
+  <section class="screen" id="p5quiz" style="padding-bottom:110px">
+    <div class="top"><button class="iconbtn" id="p5quit">←</button><b id="p5qtitle">Custom test</b><span id="p5clock" class="tag">Untimed</span></div>
+    <div class="bar"><div id="p5progress" style="height:7px;background:var(--accent);width:0%;border-radius:8px"></div></div>
+    <div class="tools"><span class="tag" id="p5qmeta"></span><span class="tag" id="p5qnum"></span></div>
+    <div class="card" id="p5qcard" style="padding:18px"></div>
+    <div class="pnav"><button class="next alt show" id="p5prev">Previous</button><button class="next show" id="p5next">Next</button></div>
+    <button class="next show" id="p5submit" style="width:100%;margin-top:10px">Submit test</button>
+  </section>
+  <section class="screen" id="p5result" style="padding-bottom:110px">
+    <div class="top"><button class="iconbtn" id="p5resultHome">←</button><b>Test result</b><button class="iconbtn" id="p5resultAnalytics">📊</button></div>
+    <h1 id="p5resultTitle">Test complete</h1><div id="p5resultBody"></div>
+    <button class="next show" id="p5again" style="width:100%;margin-top:14px">Build another test</button>
+  </section>
+  <section class="screen" id="p5analytics" style="padding-bottom:110px">
+    <div class="top"><button class="iconbtn" id="p5analyticsBack">←</button><b>Analytics dashboard</b><button class="iconbtn" id="p5backup">↓</button></div>
+    <h1>My performance</h1><p class="sub">Your saved test history, accuracy, speed and revision priorities.</p>
+    <div id="p5dashboard"></div>
+    <div class="card" style="padding:14px;margin-top:18px"><b>Personal data</b><p class="hint" style="margin:6px 0 12px">Your data stays in this browser. Export a backup to move it to another device or restore it later.</p><div class="row"><button class="next show" id="p5export">Export backup</button><button class="next alt show" id="p5restore">Restore</button></div><input id="p5restoreFile" type="file" accept="application/json,.json" hidden><p class="hint" id="p5backupStatus" style="margin-top:8px"></p></div>
+  </section>
+
+  <!-- PHASE 6: COMPLETE LEARNING SYSTEM -->
+  <section class="screen" id="p6simsetup" style="padding-bottom:110px">
+    <div class="top"><button class="iconbtn" id="p6simBack">←</button><b>Exam simulation</b></div>
+    <h1>Mock exam setup</h1><p class="sub">Select the paper length and duration. Your existing exam modes and question bank remain unchanged.</p>
+    <div class="card" style="padding:16px"><label class="dh" for="p6simExam">Exam</label><select class="tsr" id="p6simExam"></select><div class="dh">Questions</div><div class="seg five" id="p6simCount"><button data-n="25">25</button><button data-n="50" class="on">50</button><button data-n="75">75</button><button data-n="100">100</button><button data-n="custom">Custom</button></div><input class="tsr" id="p6simCustom" type="number" min="1" max="500" value="50" hidden><label class="dh" for="p6simMinutes">Duration (minutes)</label><input class="tsr" id="p6simMinutes" type="number" min="5" max="600" value="60"><label class="dh" for="p6simNegative">Negative marking per wrong answer</label><input class="tsr" id="p6simNegative" type="number" min="0" max="10" step="0.05" value="0.25"><p class="hint" id="p6simAvailable"></p><button class="next show" id="p6simStart" style="width:100%;margin-top:10px">Begin mock exam</button></div>
+  </section>
+  <section class="screen" id="p6hub">
+    <div class="top">
+      <button class="iconbtn" id="p6back" aria-label="Back">←</button>
+      <b style="font-size:17px">Phase 6</b>
+      <button class="iconbtn" id="p6refresh" aria-label="Refresh">↻</button>
+    </div>
+
+    <div class="p6-hero">
+      <span class="p6-badge">✨ Smart Learning</span>
+      <h1>Learn smarter.</h1>
+      <p>Adaptive practice, mock simulations, and your personal improvement loop — all saved on this device.</p>
+    </div>
+
+    <div id="p6overview"></div>
+
+    <div class="p6-sec-title">Quick actions</div>
+    <div class="p6-grid">
+      <button class="p6-tile" type="button" id="p6adaptive" style="--tc:#7c3aed">
+        <span class="p6-ico">🎯</span>
+        <b>Adaptive Practice</b>
+        <small>Targets weak topics &amp; accuracy</small>
+      </button>
+      <button class="p6-tile" type="button" id="p6simulation" style="--tc:#e11d48">
+        <span class="p6-ico">⏱</span>
+        <b>Exam Simulation</b>
+        <small>Timed mock &amp; negative marking</small>
+      </button>
+      <button class="p6-tile" type="button" id="openP5Builder" style="--tc:#3b6df0">
+        <span class="p6-ico">🛠</span>
+        <b>Test Builder</b>
+        <small>Custom topics, count &amp; filters</small>
+      </button>
+      <button class="p6-tile" type="button" id="openP5Analytics" style="--tc:#0f766e">
+        <span class="p6-ico">📊</span>
+        <b>Analytics</b>
+        <small>Accuracy, speed &amp; backups</small>
+      </button>
+    </div>
+
+    <div class="p6-sec-title">Syllabus tracker</div>
+    <div class="card p6-card p8-entry-card">
+      <div class="p6-row-head">
+        <div>
+          <b>Syllabus Command Centre</b>
+          <p class="hint" style="margin:3px 0 0">Track exam subjects, chapters, and completion progress.</p>
+        </div>
+        <span class="p8-pct-pill" id="p8hubPct">0%</span>
+      </div>
+      <div class="ab" style="margin:12px 0 6px"><div id="p8hubBar" style="width:0%;background:linear-gradient(90deg,#0f766e,#14b8a6)"></div></div>
+      <div class="hint" id="p8hubMeta" style="margin-bottom:12px">Tap below to manage your exam syllabus.</div>
+      <button class="next show" id="openP8Syllabus" type="button" style="width:100%">Open Syllabus Command Centre →</button>
+    </div>
+
+    <div class="p6-sec-title">Daily study planner</div>
+    <div class="card p6-card">
+      <div class="p6-row-head">
+        <div>
+          <b>Today’s goal</b>
+          <p class="hint">Set how many questions you want to finish daily.</p>
+        </div>
+      </div>
+      <div class="p6-goal-row">
+        <input class="tsr" id="p6goal" type="number" min="5" max="500" step="5" value="30">
+        <button class="next show" id="p6saveGoal" type="button">Save goal</button>
+      </div>
+      <div id="p6plan" style="margin-top:12px"></div>
+    </div>
+
+    <div class="p6-sec-title">Revision &amp; mistakes</div>
+    <div class="card p6-card">
+      <div class="p6-row-head"><b>Smart revision scheduler</b></div>
+      <p class="hint" style="margin:4px 0 10px">Review due mistakes and questions that need another attempt.</p>
+      <div id="p6revision"></div>
+      <button class="next alt show" id="p6revise" type="button" style="width:100%;margin-top:12px">Practise due questions</button>
+    </div>
+
+    <div class="card p6-card" style="margin-top:12px">
+      <div class="p6-row-head">
+        <div>
+          <b>Bookmark browser</b>
+          <p class="hint" style="margin:3px 0 0">Search, filter, and practise saved questions across all exams.</p>
+        </div>
+        <span class="p8-pct-pill" id="bmHubCount">0</span>
+      </div>
+      <button class="next alt show" id="openBmBrowser" type="button" style="width:100%;margin-top:12px">Browse bookmarks →</button>
+    </div>
+
+    <div class="card p6-card" style="margin-top:12px">
+      <div class="p6-row-head"><b>Mistake notebook</b></div>
+      <p class="hint" style="margin:4px 0 10px">Wrong answers from custom tests are saved here with explanations.</p>
+      <div id="p6mistakes"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="next alt show" id="p6mistakePractice" type="button" style="flex:1">Practise mistakes</button>
+        <button class="next alt show" id="p6notebookExport" type="button" style="flex:1">Export notebook</button>
+      </div>
+    </div>
+
+    <div class="p6-sec-title">Milestones &amp; tools</div>
+    <div class="card p6-card">
+      <b>Streaks &amp; achievements</b>
+      <div id="p6achievements" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card p6-card" style="margin-top:12px">
+      <b>Advanced question filters</b>
+      <p class="hint" style="margin:4px 0 12px">Target unseen questions, mistakes, due revisions, bookmarks, or a keyword.</p>
+      <button class="next alt show" id="p6filters" type="button" style="width:100%">Open advanced filters</button>
+    </div>
+
+    <div class="card p6-card" style="margin-top:12px">
+      <b>Question bank quality check</b>
+      <p class="hint" style="margin:4px 0 10px">Scan for exact repeats and likely similar questions in the built-in bank.</p>
+      <div id="p6duplicates"></div>
+      <button class="next alt show" id="p6scan" type="button" style="width:100%;margin-top:12px">Scan for repeated questions</button>
+    </div>
+  </section>
+  <!-- PHASE 8: SYLLABUS COMMAND CENTRE -->
+  <section class="screen" id="p8syllabus">
+    <div class="top">
+      <button class="iconbtn" id="p8back" type="button" aria-label="Back">←</button>
+      <b style="font-size:17px">Syllabus</b>
+      <button class="iconbtn" id="p8autofill" type="button" title="Auto-fill from question bank">⚡</button>
+    </div>
+    <h1>Syllabus Command Centre</h1>
+    <p class="sub">Organise chapters, track completion, and jump straight into practice.</p>
+
+    <div class="p8-exam-pills" id="p8exams"></div>
+
+    <div class="card p6-card" style="margin-top:14px">
+      <div class="p6-row-head">
+        <b id="p8examTitle">Exam syllabus</b>
+        <span class="p8-pct-pill" id="p8examPct">0%</span>
+      </div>
+      <div class="ab" style="margin:10px 0 8px"><div id="p8examBar" style="width:0%;background:linear-gradient(90deg,#0f766e,#14b8a6)"></div></div>
+      <div class="p8-mini-stats" id="p8stats"></div>
+    </div>
+
+    <div class="p6-goal-row" style="margin:14px 0 6px">
+      <input class="tsr" id="p8newSub" placeholder="Add a subject (e.g. Indian Polity)" maxlength="80">
+      <button class="next show" id="p8addSub" type="button">+ Add</button>
+    </div>
+
+    <div id="p8empty" class="card p6-card" style="margin-top:12px;text-align:center" hidden>
+      <b>No syllabus set up yet</b>
+      <p class="hint" style="margin:6px 0 14px">Auto-fill subjects directly from Pariksha’s built-in question bank, or add your own above.</p>
+      <button class="next show" id="p8autofillBtn" type="button" style="width:100%">⚡ Auto-fill from question bank</button>
+    </div>
+
+    <div id="p8list" style="margin-top:12px"></div>
+  </section>
+
+  <!-- BOOKMARK BROWSER -->
+  <section class="screen" id="bmBrowser">
+    <div class="top">
+      <button class="iconbtn" id="bmBack" type="button" aria-label="Back">←</button>
+      <b style="font-size:17px">Bookmarks</b>
+      <button class="iconbtn" id="bmRefresh" type="button" aria-label="Refresh">↻</button>
+    </div>
+    <h1>Saved questions</h1>
+    <p class="sub" id="bmSub">Search and drill your bookmarked questions across every exam.</p>
+    <input class="tsr" id="bmSearch" placeholder="Search bookmarks by question or subject…">
+    <div class="p8-exam-pills" id="bmExams"></div>
+    <button class="next show" id="bmPracticeAll" type="button" style="width:100%;margin:10px 0 14px">▶ Practise shown bookmarks</button>
+    <div id="bmList"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="quiz">
+    <div class="top">
+      <button class="iconbtn" id="back" aria-label="Back">←</button>
+      <div class="meta" style="gap:14px">
+        <button class="iconbtn" id="finBtn">✓ End</button><button class="iconbtn" id="autoAdvBtn" type="button" aria-label="Auto advance" title="Auto-advance after answer">⚡</button><button class="iconbtn" id="sndBtn" type="button" aria-label="Toggle sound" title="Sound feedback">🔊</button><button class="iconbtn" id="fsBtn" aria-label="Text size">Aa</button><button class="iconbtn lang" id="langBtn">हिं / EN</button>
+        <span class="flame" id="flame"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.5-2-1-2.5C16 9 19 11 19 15a7 7 0 0 1-14 0c0-6 6-8 7-13z"/></svg><span id="streak">0</span></span>
+        <div class="ring" id="ring"><svg width="46" height="46" viewBox="0 0 46 46"><circle class="bg" cx="23" cy="23" r="18"/><circle class="fg" id="fg" cx="23" cy="23" r="18"/></svg><em id="sec">30</em></div>
+      </div>
+    </div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="meta"><span class="pill" id="count"></span><span class="pill" id="rule"></span></div>
+    <div class="qwrap"><div class="card" id="card"></div></div>
+    <div class='pnav'><button class='next alt show' id='prevq'>← Prev</button><button class="next show" id="next">Next question</button></div>
+  </section>
+  <section class='screen' id='exam'>
+    <div class='top'><button class='iconbtn' id='xback' aria-label='Back'>←</button><div class='meta' style='gap:8px'><button class='iconbtn' id='xlang'>हिं</button><button class='iconbtn' id='xpal'>▦ <span id='xcnt'></span></button><div class='ring' id='xring'><svg width='46' height='46' viewBox='0 0 46 46'><circle class='bg' cx='23' cy='23' r='18'/><circle class='fg' id='xfg' cx='23' cy='23' r='18'/></svg><em id='xsec'></em></div><button class='next show' id='xsub' style='width:auto;margin:0;padding:10px 14px;font-size:14px'>Submit</button></div></div>
+    <div class='bar'><div id='xprog'></div></div>
+    <button type='button' class='qpaper' id='xpaper'>Question paper</button>
+    <div class='xnavs'><div class='parts' id='xparts' hidden></div><div class='strip' id='xstrip'></div></div>
+    <div class='meta'><span class='pill' id='xcount'></span><span class='pill' id='xq'></span><span class='pill' id='xrule'></span></div>
+    <div class='qwrap'><div class='card' id='xcard'></div></div>
+    <div class='xact'>
+      <div class='xrow'><button class='next alt show' id='xprev'>← Prev</button><button class='next show' id='xnext'>Save &amp; Next →</button></div>
+      <div class='xrow s'><button class='next alt show' id='xmark'>⚐ Review</button><button class='next alt show' id='xbm'>☆ Bookmark</button><button class='next alt show' id='xclr'>✕ Clear</button><button class='next alt show' id='xskip'>Skip ⏭</button></div>
+    </div>
+  </section>
+  <!-- RESULT -->
+  <section class="screen" id="result">
+    <h1 id="rTitle">Nice work</h1>
+    <p class="sub" id="rSub"></p>
+    <div class="score"><svg width="200" height="200" viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="88"/><circle class="fg" id="sring" cx="100" cy="100" r="88"/></svg><div><b id="sNum">0</b><small id="sOf"></small></div></div>
+    <div class="row ract"><button class="next" id="drillW" type="button" hidden>Wrong only</button><button class="next alt" id="drillU" type="button" hidden>Left blank</button><button class="next alt" id="drillS" type="button" hidden>Slowest</button><button class="next alt" id="drillH" type="button" hidden>Changes that hurt</button><button class="next alt" id="rbk" style="flex:1 1 100%">Back to topics</button><button class="next alt" id="home2" data-i="ch_exam">Home</button><button class="next" id="again" data-i="again">Retry</button></div>
+    <div class="stats" id="stats"></div>
+    <div id="ana"></div><div id="rvw"></div>
+  </section>
+</div>
+<div class="sheet" id="sheet"></div>
+<nav class='tabs' id='tabs'><button data-tb='exams' class='on'><i>📚</i><span>Exams</span></button><button data-tb='rev'><i>🔁</i><span>Revise</span></button><button data-tb='prog'><i>📊</i><span>Progress</span></button><button data-tb='p6'><i>✨</i><span>Phase 6</span></button></nav>
+<div class="toast" id="toast"></div>
+</div><script src="./app_core.js" defer></script><script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller&&typeof toast==='function')toast('Update ready! Reopen app to use the latest version.');});});}).catch(console.warn);});</script>
+
+<script src="./pyq_mpsi_2026.js" defer></script>
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+document.addEventListener('click',function(e){
+  var btn=e.target.closest&&e.target.closest('.ufilter button[data-uf]');
+  if(!btn)return;
+  var mode=btn.getAttribute('data-uf');
+  var bar=btn.closest('.ufilter');
+  bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===btn);});
+  document.querySelectorAll('button[data-s^="hunit"],button[data-s^="hworld"]').forEach(function(c){
+    var s=c.getAttribute('data-s')||'';
+    var isPyq=s.endsWith(':PYQ');
+    var hide=(mode==='fresh'&&isPyq)||(mode==='pyq'&&!isPyq);
+    c.classList.toggle('uf-hide',hide);
+  });
+});
+</script>
+
+
+<div id="pwaInstallBar" role="region" aria-label="Install app">
+  <span id="pwaInstallMsg">📲 Install <b>Pariksha</b> for fast offline access</span>
+  <button type="button" class="go" id="pwaInstallBtn">Install</button>
+  <button type="button" class="x" id="pwaInstallClose" aria-label="Close">✕</button>
+</div>
+<script>
+(function(){
+  var deferred=null;
+  var bar=document.getElementById('pwaInstallBar');
+  var btn=document.getElementById('pwaInstallBtn');
+  var msg=document.getElementById('pwaInstallMsg');
+  var close=document.getElementById('pwaInstallClose');
+  var isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if(!bar||isStandalone)return;
+  if(localStorage.getItem('pariksha_install_dismissed')==='1')return;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();
+    deferred=e;
+    bar.classList.add('show');
+  });
+  window.addEventListener('appinstalled',function(){
+    deferred=null;
+    bar.classList.remove('show');
+  });
+  btn.addEventListener('click',function(){
+    if(deferred){
+      deferred.prompt();
+      deferred.userChoice.then(function(){
+        deferred=null;
+        bar.classList.remove('show');
+      });
+    }else if(location.protocol==='file:'||location.protocol==='content:'){
+      msg.innerHTML='Host on <b>HTTPS (GitHub Pages)</b> to install — or use <b>Pariksha-Improved.html</b> locally.';
+      btn.style.display='none';
+    }else{
+      msg.innerHTML='Tap browser <b>⋮ Menu → Install app / Add to Home screen</b>.';
+      btn.style.display='none';
+    }
+  });
+  close.addEventListener('click',function(){
+    bar.classList.remove('show');
+    localStorage.setItem('pariksha_install_dismissed','1');
+  });
+})();
+</script>
+
+
+<div id="pfChip" aria-live="polite"></div>
+<script>
+(function(){
+  var QUEUE=[
+    ['HPROF_UNIT1','hprof_unit1.js','Unit 1'],
+    ['HPROF_UNIT2','hprof_unit2.js','Unit 2'],
+    ['HPROF_UNIT3','hprof_unit3.js','Unit 3'],
+    ['HPROF_UNIT4','hprof_unit4.js','Unit 4'],
+    ['HPROF_UNIT5','hprof_unit5.js','Unit 5'],
+    ['HPROF_UNIT6','hprof_unit6.js','Unit 6'],
+    ['HPROF_UNIT7','hprof_unit7.js','Unit 7'],
+    ['HPROF_UNIT8','hprof_unit8.js','Unit 8'],
+    ['HPROF_WORLD1','hprof_world1.js','Unit 9 Pt 1'],
+    ['HPROF_WORLD2','hprof_world2.js','Unit 9 Pt 2'],
+    ['HPROF_UNIT10','hprof_unit10.js','Unit 10']
+  ];
+  window.__prefetchState={done:0,total:QUEUE.length,current:null,skippedSaveData:false};
+  var chip=document.getElementById('pfChip');
+  function show(txt){if(chip){chip.textContent=txt;chip.classList.add('show');}}
+  function hide(){if(chip){chip.classList.remove('show');}}
+  function schedule(fn){
+    if(window.requestIdleCallback)window.requestIdleCallback(fn,{timeout:1800});
+    else setTimeout(fn,350);
+  }
+  function next(idx){
+    if(idx>=QUEUE.length){
+      window.__prefetchState.current=null;
+      show('Offline ready ✓');
+      setTimeout(hide,2200);
+      return;
+    }
+    var item=QUEUE[idx],g=item[0],file=item[1],label=item[2];
+    if(window[g]&&!window[g].__stub){
+      window.__prefetchState.done++;
+      return schedule(function(){next(idx+1);});
+    }
+    window.__prefetchState.current=label;
+    show('Caching AP '+label+' ('+(idx+1)+'/'+QUEUE.length+')…');
+    if(typeof window.__loadHprofUnit==='function'){
+      window.__loadHprofUnit(g,file,function(){
+        window.__prefetchState.done++;
+        setTimeout(function(){schedule(function(){next(idx+1);});},180);
+      });
+    }
+  }
+  window.__startPriorityPrefetch=function(){
+    var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+    if(conn&&conn.saveData){
+      window.__prefetchState.skippedSaveData=true;
+      return;
+    }
+    // Let MPSI & initial UI paint first before quietly prefetching Assistant Professor units
+    setTimeout(function(){schedule(function(){next(0);});},1200);
+  };
+  if(document.readyState==='complete')window.__startPriorityPrefetch();
+  else window.addEventListener('load',window.__startPriorityPrefetch,{once:true});
+})();
+</script>
+
+</body></html>
