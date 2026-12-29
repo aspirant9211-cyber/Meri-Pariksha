@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Pariksha</title><meta name="theme-color" content="#3b6df0"><link rel="manifest" href="manifest.webmanifest"><style>body{margin:0}button{cursor:pointer}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Pariksha</title><meta name="theme-color" content="#3b6df0"><meta name="description" content="Offline-first bilingual exam preparation PWA with PYQs, practice sets, and syllabus tracking."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Pariksha"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><style>body{margin:0}button{cursor:pointer}
 
 :root{
   --bg:#f4f6fb;
@@ -1531,28 +1531,43 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
   document.head.appendChild(sc);
 };
 </script>
-</head><body><div id="pariksha-root"><div class="app">
+<style>
+#printSheet{display:none}
+@media print{
+  body>*:not(#printSheet){display:none !important}
+  #printSheet{display:block !important;padding:18px 22px;color:#111;background:#fff;font:12.5px/1.45 system-ui,-apple-system,sans-serif}
+  #printSheet h1{margin:0 0 4px;font-size:20px}
+  #printSheet .ps-meta{margin:0 0 14px;color:#555;font-size:11.5px;border-bottom:1.5px solid #222;padding-bottom:8px}
+  #printSheet .ps-item{break-inside:avoid;page-break-inside:avoid;border:1px solid #d4d8e2;border-radius:8px;padding:10px 12px;margin-bottom:10px}
+  #printSheet .ps-q{font-weight:700;margin:0 0 6px}
+  #printSheet .ps-qhi{color:#333;font-weight:500;margin:0 0 6px}
+  #printSheet .ps-opts{margin:0 0 6px;padding-left:18px}
+  #printSheet .ps-opts li{margin:2px 0}
+  #printSheet .ps-opts li.ok{font-weight:700;color:#116329}
+  #printSheet .ps-exp{margin:6px 0 0;padding-top:6px;border-top:1px dashed #ccc;font-size:11.5px;color:#333}
+}
+</style></head><body><div id="pariksha-root"><div class="app">
   <!-- HOME -->
   <section class="screen on" id="home" data-tab="exams">
-    <div class="top"><b style="font-size:18px">Pariksha</b><span><button class='iconbtn' id='lgBtn' aria-label='Language'>हिं</button> <button class="iconbtn" id="themeBtn" aria-label="Toggle theme">◐</button></span></div>
+    <div class="top"><b style="font-size:18px">Pariksha</b><span><button type="button" class='iconbtn' id='lgBtn' aria-label='Language'>हिं</button> <button type="button" class="iconbtn" id="themeBtn" aria-label="Toggle theme">◐</button></span></div>
     <h1 data-i="h1">Pick your exam.<br>Practise like it counts.</h1>
     <p class="sub" data-i="sub">Each mode has its own question style, timer and marking.</p>
     <div id="goal"><div class="gl"><div><b>0 days streak</b><span>0 of 10 questions today</span></div><div class="gb"><div style="width:0%"></div></div></div></div>
     <div id="cdCard"></div>
-    <button class="qs-btn" id="quickStartBtn" type="button"><span><b>⚡ Quick 10 Q Practice</b><small id="qsSub">Instant balanced drill · 1 tap to start</small></span><em class="qs-arrow">Start →</em></button>
+    <button type="button" class="qs-btn" id="quickStartBtn"><span><b>⚡ Quick 10 Q Practice</b><small id="qsSub">Instant balanced drill · 1 tap to start</small></span><em class="qs-arrow">Start →</em></button>
     <div id="resume"></div>
-    <div class="modes" id="modes"><button class="mode" data-k="rail" style="--c:#3b6df0"><i></i><b>Railway</b><span>Fast one-liners and calculation. Beat the clock.</span><div class="chips"><span class="chip">RRB Group D · NTPC</span><span class="chip">30 sec per question</span><span class="chip">Speed drills</span></div></button><button class="mode" data-k="mp" style="--c:#1f9d55"><i></i><b>MPESB</b><span>MP GK and Hindi-first questions with a language toggle.</span><div class="chips"><span class="chip">Patwari · Police · Group 4</span><span class="chip">हिन्दी + English</span><span class="chip">MP GK</span></div></button><button class="mode" data-k="psc" style="--c:#5b6fd1"><i></i><b>PSC</b><span>Statement-based, conceptual and deeper. Read carefully.</span><div class="chips"><span class="chip">MPPSC Prelims</span><span class="chip">Statement type</span><span class="chip">Detailed notes</span></div></button><button class="mode" data-k="mpsi" style="--c:#c2364a"><i></i><b>MPSI</b><span>Law, polity, MP GK, reasoning and Hindi for sub-inspector recruitment.</span><div class="chips"><span class="chip">MPESB Sub Inspector</span><span class="chip">Prelims · Locked</span><span class="chip">Mains · Open</span></div></button><button class="mode" data-k="v2ss" style="--c:#0f766e"><i></i><b>Varg 2 · Social Science</b><span>History, geography and political science for the Social Science teacher test.</span><div class="chips"><span class="chip">MPESB Secondary Teacher</span><span class="chip">100 questions</span><span class="chip">No negative marking</span></div></button><button class="mode" data-k="hprof" style="--c:#6d28d9"><i></i><b>History · Assistant Professor</b><span>Paper I is Madhya Pradesh and general studies. Paper II is History.</span><div class="chips"><span class="chip">MPPSC</span><span class="chip">Paper I · 50 Q</span><span class="chip">Paper II · 150 Q</span></div></button></div>
+    <div class="modes" id="modes"><button type="button" class="mode" data-k="rail" style="--c:#3b6df0"><i></i><b>Railway</b><span>Fast one-liners and calculation. Beat the clock.</span><div class="chips"><span class="chip">RRB Group D · NTPC</span><span class="chip">30 sec per question</span><span class="chip">Speed drills</span></div></button><button type="button" class="mode" data-k="mp" style="--c:#1f9d55"><i></i><b>MPESB</b><span>MP GK and Hindi-first questions with a language toggle.</span><div class="chips"><span class="chip">Patwari · Police · Group 4</span><span class="chip">हिन्दी + English</span><span class="chip">MP GK</span></div></button><button type="button" class="mode" data-k="psc" style="--c:#5b6fd1"><i></i><b>PSC</b><span>Statement-based, conceptual and deeper. Read carefully.</span><div class="chips"><span class="chip">MPPSC Prelims</span><span class="chip">Statement type</span><span class="chip">Detailed notes</span></div></button><button type="button" class="mode" data-k="mpsi" style="--c:#c2364a"><i></i><b>MPSI</b><span>Law, polity, MP GK, reasoning and Hindi for sub-inspector recruitment.</span><div class="chips"><span class="chip">MPESB Sub Inspector</span><span class="chip">Prelims · Locked</span><span class="chip">Mains · Open</span></div></button><button type="button" class="mode" data-k="v2ss" style="--c:#0f766e"><i></i><b>Varg 2 · Social Science</b><span>History, geography and political science for the Social Science teacher test.</span><div class="chips"><span class="chip">MPESB Secondary Teacher</span><span class="chip">100 questions</span><span class="chip">No negative marking</span></div></button><button type="button" class="mode" data-k="hprof" style="--c:#6d28d9"><i></i><b>History · Assistant Professor</b><span>Paper I is Madhya Pradesh and general studies. Paper II is History.</span><div class="chips"><span class="chip">MPPSC</span><span class="chip">Paper I · 50 Q</span><span class="chip">Paper II · 150 Q</span></div></button></div>
     <div id="dash"></div>
     <div class="card qbank-card" style="margin-top:16px;padding:16px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
         <div><b style="font-size:16px">My Question Bank</b><div style="font-size:12px;color:var(--muted);margin-top:3px">Create and manage your own practice questions</div></div>
-        <button class="next show" type="button" id="openQManager" style="margin:0;opacity:1;transform:none">Manage questions</button>
+        <button type="button" class="next show" id="openQManager" style="margin:0;opacity:1;transform:none">Manage questions</button>
       </div>
       <div id="customQSummary" style="font-size:12px;color:var(--muted);margin-top:10px">Your personal questions are saved on this device.</div>
     </div>
   </section>
   <section class="screen" id="qmanager" style="padding-bottom:110px">
-      <div class="top"><button class="iconbtn" type="button" id="closeQManager">←</button><b>My Question Bank</b><button class="iconbtn" type="button" id="qExport">↓</button></div>
+      <div class="top"><button type="button" class="iconbtn" id="closeQManager">←</button><b>My Question Bank</b><button type="button" class="iconbtn" id="qExport">↓</button></div>
       <p class="sub">Add your own questions to an exam and subject. They will appear in normal practice and tests.</p>
       <div class="card" style="padding:14px;margin:12px 0">
         <b id="qFormTitle">Add a question</b>
@@ -1573,92 +1588,156 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
         <label class="dh" for="cqAnswer">Correct answer</label><select id="cqAnswer" class="tsr"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
         <label class="dh" for="cqExplain">Explanation (English)</label><textarea id="cqExplain" class="tsr" rows="3" maxlength="2000" placeholder="Explain why the answer is correct…"></textarea>
         <label class="dh" for="cqExplainHi">Explanation (Hindi, optional)</label><textarea id="cqExplainHi" class="tsr" rows="2" maxlength="2000" placeholder="व्याख्या…"></textarea>
-        <div style="display:flex;gap:8px;margin-top:12px"><button class="next show" type="button" id="cqSave" style="flex:1;opacity:1;transform:none">Save question</button><button class="next alt show" type="button" id="cqCancel" style="flex:1;opacity:1;transform:none">Clear</button></div>
+        <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="next show" id="cqSave" style="flex:1;opacity:1;transform:none">Save question</button><button type="button" class="next alt show" id="cqCancel" style="flex:1;opacity:1;transform:none">Clear</button></div>
         <p class="leg">All four options and one correct answer are required. Questions are stored only in this browser.</p>
       </div>
       <div class="dh">Saved questions <span id="cqCount" style="color:var(--muted);font-size:13px"></span></div>
       <input id="cqSearch" class="tsr" placeholder="Search your questions…">
       <div id="cqList"></div>
-      <div style="display:flex;gap:8px;margin-top:12px"><button class="next alt show" type="button" id="qImport" style="flex:1;opacity:1;transform:none">Import JSON</button><button class="next alt show" type="button" id="qExport2" style="flex:1;opacity:1;transform:none">Export JSON</button></div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="next alt show" id="qImport" style="flex:1;opacity:1;transform:none">Import JSON</button><button type="button" class="next alt show" id="qExport2" style="flex:1;opacity:1;transform:none">Export JSON</button></div>
       <div class="card" style="padding:14px;margin-top:14px">
         <b>Bulk import from Excel / CSV</b>
         <p class="leg">Fill the template in Excel or Google Sheets, save it as CSV UTF-8, then import it here. Preview and validation happen before anything is saved.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="next alt show" type="button" id="csvTemplate" style="flex:1;opacity:1;transform:none">↓ Download CSV template</button>
-          <button class="next show" type="button" id="csvChoose" style="flex:1;opacity:1;transform:none">↑ Choose CSV file</button>
+          <button type="button" class="next alt show" id="csvTemplate" style="flex:1;opacity:1;transform:none">↓ Download CSV template</button>
+          <button type="button" class="next show" id="csvChoose" style="flex:1;opacity:1;transform:none">↑ Choose CSV file</button>
         </div>
         <input id="csvFile" type="file" accept=".csv,text/csv" hidden>
         <div id="csvPreview" style="margin-top:12px"></div>
-        <button class="next show" type="button" id="csvImport" disabled style="width:100%;margin-top:10px">Import valid questions</button>
+        <button type="button" class="next show" id="csvImport" disabled style="width:100%;margin-top:10px">Import valid questions</button>
       </div>
       <input id="qImportFile" type="file" accept="application/json,.json" hidden>
     </section>
   <!-- SUBJECTS -->
   <section class='screen' id='subj'>
-    <div class='top'><button class='iconbtn' id='sback' aria-label='Back'>←</button><b id='sname'></b></div>
+    <div class='top'><button type="button" class='iconbtn' id='sback' aria-label='Back'>←</button><b id='sname'></b></div>
     <h1 data-i='ch'>Choose a subject</h1>
     <p class='sub' data-i='ch2'>Every exam has its own subjects and its own questions.</p>
     <div id='stg'></div>
     <input id='tsr' class='tsr' hidden><div id='slist'></div>
     <div class='dh' data-i='tm'>Timer</div>
-    <div class='seg' id='seg'><button data-t='q' class='on' data-i='tq'>Per question</button><button data-t='t' data-i='tt'>Whole test</button><button data-t='o' data-i='to'>No timer</button></div>
-    <div class='dh' id='cnt_h'>Number of questions</div><div class='seg five' id='cntseg'><button data-c='10'>10</button><button data-c='25' class='on'>25</button><button data-c='50'>50</button><button data-c='100'>100</button><button data-c='0'>All</button></div>
+    <div class='seg' id='seg'><button type="button" data-t='q' class='on' data-i='tq'>Per question</button><button type="button" data-t='t' data-i='tt'>Whole test</button><button type="button" data-t='o' data-i='to'>No timer</button></div>
+    <div class='dh' id='cnt_h'>Number of questions</div><div class='seg five' id='cntseg'><button type="button" data-c='10'>10</button><button type="button" data-c='25' class='on'>25</button><button type="button" data-c='50'>50</button><button type="button" data-c='100'>100</button><button type="button" data-c='0'>All</button></div>
     <input id='cnum' class='tsr' type='number' inputmode='numeric' min='1' max='500' placeholder='Or type your own number of questions' style='margin:10px 0 0'>
-    <div class='dh' id='pool_h'>Question pool</div><div class='seg' id='poolseg'><button data-p='n' class='on'>New only</button><button data-p='w'>Mistakes</button><button data-p='a'>All</button></div>
-    <p class='leg' id='poolinfo'></p><button class='crumb' id='rstSeen'>Reset attempted history</button>
-    <div class='dh' id='sty_h'>Test style</div><div class='seg two' id='sty'><button data-s='p' class='on'>Practice · instant answers</button><button data-s='x'>Exam · submit at end</button></div>
-    <button class='next show' id='go' data-i='go' style='margin-top:22px'>Start practice</button>
+    <div class='dh' id='pool_h'>Question pool</div><div class='seg' id='poolseg'><button type="button" data-p='n' class='on'>New only</button><button type="button" data-p='w'>Mistakes</button><button type="button" data-p='a'>All</button></div>
+    <p class='leg' id='poolinfo'></p><button type="button" class='crumb' id='rstSeen'>Reset attempted history</button>
+    <div class='dh' id='sty_h'>Test style</div><div class='seg two' id='sty'><button type="button" data-s='p' class='on'>Practice · instant answers</button><button type="button" data-s='x'>Exam · submit at end</button></div>
+    <button type="button" class='next show' id='go' data-i='go' style='margin-top:22px'>Start practice</button>
   </section>
 
   <!-- PHASE 5: SMART TEST BUILDER -->
   <section class="screen" id="p5builder" style="padding-bottom:110px">
-    <div class="top"><button class="iconbtn" type="button" id="p5back">←</button><b>Smart Test Builder</b><button class="iconbtn" type="button" id="p5analyticsTop">📊</button></div>
+    <div class="top"><button type="button" class="iconbtn" id="p5back">←</button><b>Smart Test Builder</b><button type="button" class="iconbtn" id="p5analyticsTop">📊</button></div>
     <h1>Build your test</h1><p class="sub">Choose an exam, topic range and test conditions.</p>
     <div class="card" style="padding:16px">
       <label class="dh" for="p5exam">Exam</label><select class="tsr" id="p5exam"></select>
       <label class="dh" for="p5subject">Subject</label><select class="tsr" id="p5subject"></select>
       <label class="dh" for="p5chapter">Chapter / topic</label><select class="tsr" id="p5chapter"></select>
       <div class="dh">Advanced question filter</div><select class="tsr" id="p6filter"><option value="all">All matching questions</option><option value="unseen">Unseen questions only</option><option value="mistakes">Previously incorrect</option><option value="due">Due for revision</option><option value="bookmarked">Bookmarked questions</option><option value="hi">Hindi available (हिन्दी)</option></select><input class="tsr" id="p6keyword" placeholder="Optional keyword in question or chapter">
-      <div class="dh">Number of questions</div><div class="seg five" id="p5count"><button data-n="10" class="on">10</button><button data-n="25">25</button><button data-n="50">50</button><button data-n="100">100</button><button data-n="custom">Custom</button></div>
+      <div class="dh">Number of questions</div><div class="seg five" id="p5count"><button type="button" data-n="10" class="on">10</button><button type="button" data-n="25">25</button><button type="button" data-n="50">50</button><button type="button" data-n="100">100</button><button type="button" data-n="custom">Custom</button></div>
       <input class="tsr" id="p5customN" type="number" min="1" max="500" placeholder="Custom question count" hidden>
-      <div class="dh">Difficulty</div><div class="seg" id="p5difficulty"><button data-d="all" class="on">All</button><button data-d="Easy">Easy</button><button data-d="Medium">Medium</button><button data-d="Hard">Hard</button></div>
-      <div class="dh">Timer</div><div class="seg two" id="p5timed"><button data-t="0" class="on">Untimed</button><button data-t="1">Timed</button></div>
+      <div class="dh">Difficulty</div><div class="seg" id="p5difficulty"><button type="button" data-d="all" class="on">All</button><button type="button" data-d="Easy">Easy</button><button type="button" data-d="Medium">Medium</button><button type="button" data-d="Hard">Hard</button></div>
+      <div class="dh">Timer</div><div class="seg two" id="p5timed"><button type="button" data-t="0" class="on">Untimed</button><button type="button" data-t="1">Timed</button></div>
       <input class="tsr" id="p5minutes" type="number" min="1" max="600" value="30" placeholder="Duration in minutes" hidden>
       <label class="dh" for="p5negative">Negative marking per wrong answer</label><input class="tsr" id="p5negative" type="number" min="0" max="10" step="0.05" value="0.25">
-      <p class="hint" id="p5available"></p><button class="next show" id="p5start" style="width:100%;margin-top:14px">Start test</button>
+      <p class="hint" id="p5available"></p><button type="button" class="next show" id="p5start" style="width:100%;margin-top:14px">Start test</button>
     </div>
   </section>
   <section class="screen" id="p5quiz" style="padding-bottom:110px">
-    <div class="top"><button class="iconbtn" id="p5quit">←</button><b id="p5qtitle">Custom test</b><span id="p5clock" class="tag">Untimed</span></div>
+    <div class="top"><button type="button" class="iconbtn" id="p5quit">←</button><b id="p5qtitle">Custom test</b><span id="p5clock" class="tag">Untimed</span></div>
     <div class="bar"><div id="p5progress" style="height:7px;background:var(--accent);width:0%;border-radius:8px"></div></div>
     <div class="tools"><span class="tag" id="p5qmeta"></span><span class="tag" id="p5qnum"></span></div>
     <div class="card" id="p5qcard" style="padding:18px"></div>
-    <div class="pnav"><button class="next alt show" id="p5prev">Previous</button><button class="next show" id="p5next">Next</button></div>
-    <button class="next show" id="p5submit" style="width:100%;margin-top:10px">Submit test</button>
+    <div class="pnav"><button type="button" class="next alt show" id="p5prev">Previous</button><button type="button" class="next show" id="p5next">Next</button></div>
+    <button type="button" class="next show" id="p5submit" style="width:100%;margin-top:10px">Submit test</button>
   </section>
   <section class="screen" id="p5result" style="padding-bottom:110px">
-    <div class="top"><button class="iconbtn" id="p5resultHome">←</button><b>Test result</b><button class="iconbtn" id="p5resultAnalytics">📊</button></div>
+    <div class="top"><button type="button" class="iconbtn" id="p5resultHome">←</button><b>Test result</b><button type="button" class="iconbtn" id="p5resultAnalytics">📊</button></div>
     <h1 id="p5resultTitle">Test complete</h1><div id="p5resultBody"></div>
-    <button class="next show" id="p5again" style="width:100%;margin-top:14px">Build another test</button>
+    <button type="button" class="next show" id="p5again" style="width:100%;margin-top:14px">Build another test</button>
   </section>
   <section class="screen" id="p5analytics" style="padding-bottom:110px">
-    <div class="top"><button class="iconbtn" id="p5analyticsBack">←</button><b>Analytics dashboard</b><button class="iconbtn" id="p5backup">↓</button></div>
+    <div class="top"><button type="button" class="iconbtn" id="p5analyticsBack">←</button><b>Analytics dashboard</b><button type="button" class="iconbtn" id="p5backup">↓</button></div>
     <h1>My performance</h1><p class="sub">Your saved test history, accuracy, speed and revision priorities.</p>
+    <div class="card" id="studyHeatmapCard" style="padding:14px;margin-bottom:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+        <b style="font-size:15px">12-Week Study Activity</b>
+        <span class="hint" id="hmSummary" style="margin:0;font-weight:700">—</span>
+      </div>
+      <div id="hmGrid" style="display:grid;grid-template-columns:repeat(12,1fr);gap:4px" role="img" aria-label="12-week study activity heatmap"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--muted,#636b84)">
+        <span id="hmTip">Tap any square to see that day's questions</span>
+        <span style="display:inline-flex;align-items:center;gap:3px">Less
+          <i style="width:10px;height:10px;border-radius:3px;background:var(--line-soft,rgba(16,21,40,.08));display:inline-block"></i>
+          <i style="width:10px;height:10px;border-radius:3px;background:rgba(59,109,240,.28);display:inline-block"></i>
+          <i style="width:10px;height:10px;border-radius:3px;background:rgba(59,109,240,.55);display:inline-block"></i>
+          <i style="width:10px;height:10px;border-radius:3px;background:rgba(59,109,240,.80);display:inline-block"></i>
+          <i style="width:10px;height:10px;border-radius:3px;background:var(--accent,#3b6df0);display:inline-block"></i>
+          More
+        </span>
+      </div>
+    </div>
     <div id="p5dashboard"></div>
-    <div class="card" style="padding:14px;margin-top:18px"><b>Personal data</b><p class="hint" style="margin:6px 0 12px">Your data stays in this browser. Export a backup to move it to another device or restore it later.</p><div class="row"><button class="next show" id="p5export">Export backup</button><button class="next alt show" id="p5restore">Restore</button></div><input id="p5restoreFile" type="file" accept="application/json,.json" hidden><p class="hint" id="p5backupStatus" style="margin-top:8px"></p></div>
+    <div class="card" style="padding:14px;margin-top:18px"><b>Personal data</b><p class="hint" style="margin:6px 0 12px">Your data stays in this browser. Export a backup to move it to another device or restore it later.</p><div class="row"><button type="button" class="next show" id="p5export">Export backup</button><button type="button" class="next alt show" id="p5restore">Restore</button></div><input id="p5restoreFile" type="file" accept="application/json,.json" hidden><p class="hint" id="p5backupStatus" style="margin-top:8px"></p></div>
+    <div class="card" id="revPrintCard" style="padding:16px;margin-top:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+        <b style="font-size:15px">Revision &amp; Printable Sheet</b>
+        <span class="hint" id="rpBadge" style="margin:0;font-weight:700">Live</span>
+      </div>
+      <p class="hint" style="margin:0 0 10px">Print or Save as PDF for offline revision. Uses your real spaced-repetition schedule, mistakes, and bookmarks.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;text-align:center">
+        <div style="padding:8px 6px;border-radius:10px;background:var(--card-2,#f8f9fd);border:1px solid var(--line-soft,rgba(16,21,40,.06))">
+          <div id="rpDueCount" style="font-size:18px;font-weight:800;color:var(--accent,#3b6df0)">0</div>
+          <div class="hint" style="margin:2px 0 0;font-size:11px">Due today</div>
+        </div>
+        <div style="padding:8px 6px;border-radius:10px;background:var(--card-2,#f8f9fd);border:1px solid var(--line-soft,rgba(16,21,40,.06))">
+          <div id="rpWrongCount" style="font-size:18px;font-weight:800;color:var(--bad,#dc2626)">0</div>
+          <div class="hint" style="margin:2px 0 0;font-size:11px">Mistakes</div>
+        </div>
+        <div style="padding:8px 6px;border-radius:10px;background:var(--card-2,#f8f9fd);border:1px solid var(--line-soft,rgba(16,21,40,.06))">
+          <div id="rpBmCount" style="font-size:18px;font-weight:800;color:var(--warn,#d97706)">0</div>
+          <div class="hint" style="margin:2px 0 0;font-size:11px">Bookmarks</div>
+        </div>
+      </div>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button type="button" class="next show" id="rpPrintDue" style="flex:1;min-width:100px">Print Due</button>
+        <button type="button" class="next alt show" id="rpPrintWrong" style="flex:1;min-width:100px">Print Mistakes</button>
+        <button type="button" class="next alt show" id="rpPrintBm" style="flex:1;min-width:100px">Print Bookmarks</button>
+      </div>
+      <p class="hint" id="rpStatus" style="margin-top:8px"></p>
+    </div>
+    <div class="card" id="offlinePackCard" style="padding:16px;margin-top:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <b style="font-size:15px">Offline Question Banks</b>
+        <span class="hint" id="opBadge" style="margin:0;font-weight:700">Checking…</span>
+      </div>
+      <p class="hint" style="margin:6px 0 10px">Pre-download every question bank so the app works 100% offline, even on Data Saver. Your progress and backups are never cleared.</p>
+      <div style="height:6px;border-radius:999px;background:var(--line-soft,rgba(16,21,40,.08));overflow:hidden;margin-bottom:12px">
+        <div id="opBar" style="height:100%;width:0%;background:var(--accent,#3b6df0);transition:width .25s ease"></div>
+      </div>
+      <div class="row">
+        <button type="button" class="next show" id="opDownloadBtn">Download all</button>
+        <button type="button" class="next alt show" id="opClearBtn">Clear bank cache</button>
+      </div>
+      <p class="hint" id="opStatus" style="margin-top:8px"></p>
+      <details style="margin-top:8px">
+        <summary class="hint" style="cursor:pointer;font-weight:600;margin:0">View bank status</summary>
+        <div id="opList" style="margin-top:8px;display:grid;gap:6px;font-size:12px"></div>
+      </details>
+    </div>
   </section>
 
   <!-- PHASE 6: COMPLETE LEARNING SYSTEM -->
   <section class="screen" id="p6simsetup" style="padding-bottom:110px">
-    <div class="top"><button class="iconbtn" id="p6simBack">←</button><b>Exam simulation</b></div>
+    <div class="top"><button type="button" class="iconbtn" id="p6simBack">←</button><b>Exam simulation</b></div>
     <h1>Mock exam setup</h1><p class="sub">Select the paper length and duration. Your existing exam modes and question bank remain unchanged.</p>
-    <div class="card" style="padding:16px"><label class="dh" for="p6simExam">Exam</label><select class="tsr" id="p6simExam"></select><div class="dh">Questions</div><div class="seg five" id="p6simCount"><button data-n="25">25</button><button data-n="50" class="on">50</button><button data-n="75">75</button><button data-n="100">100</button><button data-n="custom">Custom</button></div><input class="tsr" id="p6simCustom" type="number" min="1" max="500" value="50" hidden><label class="dh" for="p6simMinutes">Duration (minutes)</label><input class="tsr" id="p6simMinutes" type="number" min="5" max="600" value="60"><label class="dh" for="p6simNegative">Negative marking per wrong answer</label><input class="tsr" id="p6simNegative" type="number" min="0" max="10" step="0.05" value="0.25"><p class="hint" id="p6simAvailable"></p><button class="next show" id="p6simStart" style="width:100%;margin-top:10px">Begin mock exam</button></div>
+    <div class="card" style="padding:16px"><label class="dh" for="p6simExam">Exam</label><select class="tsr" id="p6simExam"></select><div class="dh">Questions</div><div class="seg five" id="p6simCount"><button type="button" data-n="25">25</button><button type="button" data-n="50" class="on">50</button><button type="button" data-n="75">75</button><button type="button" data-n="100">100</button><button type="button" data-n="custom">Custom</button></div><input class="tsr" id="p6simCustom" type="number" min="1" max="500" value="50" hidden><label class="dh" for="p6simMinutes">Duration (minutes)</label><input class="tsr" id="p6simMinutes" type="number" min="5" max="600" value="60"><label class="dh" for="p6simNegative">Negative marking per wrong answer</label><input class="tsr" id="p6simNegative" type="number" min="0" max="10" step="0.05" value="0.25"><p class="hint" id="p6simAvailable"></p><button type="button" class="next show" id="p6simStart" style="width:100%;margin-top:10px">Begin mock exam</button></div>
   </section>
   <section class="screen" id="p6hub">
     <div class="top">
-      <button class="iconbtn" id="p6back" aria-label="Back">←</button>
+      <button type="button" class="iconbtn" id="p6back" aria-label="Back">←</button>
       <b style="font-size:17px">Phase 6</b>
-      <button class="iconbtn" id="p6refresh" aria-label="Refresh">↻</button>
+      <button type="button" class="iconbtn" id="p6refresh" aria-label="Refresh">↻</button>
     </div>
 
     <div class="p6-hero">
@@ -1671,22 +1750,22 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
 
     <div class="p6-sec-title">Quick actions</div>
     <div class="p6-grid">
-      <button class="p6-tile" type="button" id="p6adaptive" style="--tc:#7c3aed">
+      <button type="button" class="p6-tile" id="p6adaptive" style="--tc:#7c3aed">
         <span class="p6-ico">🎯</span>
         <b>Adaptive Practice</b>
         <small>Targets weak topics &amp; accuracy</small>
       </button>
-      <button class="p6-tile" type="button" id="p6simulation" style="--tc:#e11d48">
+      <button type="button" class="p6-tile" id="p6simulation" style="--tc:#e11d48">
         <span class="p6-ico">⏱</span>
         <b>Exam Simulation</b>
         <small>Timed mock &amp; negative marking</small>
       </button>
-      <button class="p6-tile" type="button" id="openP5Builder" style="--tc:#3b6df0">
+      <button type="button" class="p6-tile" id="openP5Builder" style="--tc:#3b6df0">
         <span class="p6-ico">🛠</span>
         <b>Test Builder</b>
         <small>Custom topics, count &amp; filters</small>
       </button>
-      <button class="p6-tile" type="button" id="openP5Analytics" style="--tc:#0f766e">
+      <button type="button" class="p6-tile" id="openP5Analytics" style="--tc:#0f766e">
         <span class="p6-ico">📊</span>
         <b>Analytics</b>
         <small>Accuracy, speed &amp; backups</small>
@@ -1704,7 +1783,7 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
       </div>
       <div class="ab" style="margin:12px 0 6px"><div id="p8hubBar" style="width:0%;background:linear-gradient(90deg,#0f766e,#14b8a6)"></div></div>
       <div class="hint" id="p8hubMeta" style="margin-bottom:12px">Tap below to manage your exam syllabus.</div>
-      <button class="next show" id="openP8Syllabus" type="button" style="width:100%">Open Syllabus Command Centre →</button>
+      <button type="button" class="next show" id="openP8Syllabus" style="width:100%">Open Syllabus Command Centre →</button>
     </div>
 
     <div class="p6-sec-title">Daily study planner</div>
@@ -1717,7 +1796,7 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
       </div>
       <div class="p6-goal-row">
         <input class="tsr" id="p6goal" type="number" min="5" max="500" step="5" value="30">
-        <button class="next show" id="p6saveGoal" type="button">Save goal</button>
+        <button type="button" class="next show" id="p6saveGoal">Save goal</button>
       </div>
       <div id="p6plan" style="margin-top:12px"></div>
     </div>
@@ -1727,7 +1806,7 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
       <div class="p6-row-head"><b>Smart revision scheduler</b></div>
       <p class="hint" style="margin:4px 0 10px">Review due mistakes and questions that need another attempt.</p>
       <div id="p6revision"></div>
-      <button class="next alt show" id="p6revise" type="button" style="width:100%;margin-top:12px">Practise due questions</button>
+      <button type="button" class="next alt show" id="p6revise" style="width:100%;margin-top:12px">Practise due questions</button>
     </div>
 
     <div class="card p6-card" style="margin-top:12px">
@@ -1738,7 +1817,7 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
         </div>
         <span class="p8-pct-pill" id="bmHubCount">0</span>
       </div>
-      <button class="next alt show" id="openBmBrowser" type="button" style="width:100%;margin-top:12px">Browse bookmarks →</button>
+      <button type="button" class="next alt show" id="openBmBrowser" style="width:100%;margin-top:12px">Browse bookmarks →</button>
     </div>
 
     <div class="card p6-card" style="margin-top:12px">
@@ -1746,8 +1825,8 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
       <p class="hint" style="margin:4px 0 10px">Wrong answers from custom tests are saved here with explanations.</p>
       <div id="p6mistakes"></div>
       <div class="row" style="margin-top:12px">
-        <button class="next alt show" id="p6mistakePractice" type="button" style="flex:1">Practise mistakes</button>
-        <button class="next alt show" id="p6notebookExport" type="button" style="flex:1">Export notebook</button>
+        <button type="button" class="next alt show" id="p6mistakePractice" style="flex:1">Practise mistakes</button>
+        <button type="button" class="next alt show" id="p6notebookExport" style="flex:1">Export notebook</button>
       </div>
     </div>
 
@@ -1760,22 +1839,22 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
     <div class="card p6-card" style="margin-top:12px">
       <b>Advanced question filters</b>
       <p class="hint" style="margin:4px 0 12px">Target unseen questions, mistakes, due revisions, bookmarks, or a keyword.</p>
-      <button class="next alt show" id="p6filters" type="button" style="width:100%">Open advanced filters</button>
+      <button type="button" class="next alt show" id="p6filters" style="width:100%">Open advanced filters</button>
     </div>
 
     <div class="card p6-card" style="margin-top:12px">
       <b>Question bank quality check</b>
       <p class="hint" style="margin:4px 0 10px">Scan for exact repeats and likely similar questions in the built-in bank.</p>
       <div id="p6duplicates"></div>
-      <button class="next alt show" id="p6scan" type="button" style="width:100%;margin-top:12px">Scan for repeated questions</button>
+      <button type="button" class="next alt show" id="p6scan" style="width:100%;margin-top:12px">Scan for repeated questions</button>
     </div>
   </section>
   <!-- PHASE 8: SYLLABUS COMMAND CENTRE -->
   <section class="screen" id="p8syllabus">
     <div class="top">
-      <button class="iconbtn" id="p8back" type="button" aria-label="Back">←</button>
+      <button type="button" class="iconbtn" id="p8back" aria-label="Back">←</button>
       <b style="font-size:17px">Syllabus</b>
-      <button class="iconbtn" id="p8autofill" type="button" title="Auto-fill from question bank">⚡</button>
+      <button type="button" class="iconbtn" id="p8autofill" title="Auto-fill from question bank">⚡</button>
     </div>
     <h1>Syllabus Command Centre</h1>
     <p class="sub">Organise chapters, track completion, and jump straight into practice.</p>
@@ -1793,13 +1872,13 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
 
     <div class="p6-goal-row" style="margin:14px 0 6px">
       <input class="tsr" id="p8newSub" placeholder="Add a subject (e.g. Indian Polity)" maxlength="80">
-      <button class="next show" id="p8addSub" type="button">+ Add</button>
+      <button type="button" class="next show" id="p8addSub">+ Add</button>
     </div>
 
     <div id="p8empty" class="card p6-card" style="margin-top:12px;text-align:center" hidden>
       <b>No syllabus set up yet</b>
       <p class="hint" style="margin:6px 0 14px">Auto-fill subjects directly from Pariksha’s built-in question bank, or add your own above.</p>
-      <button class="next show" id="p8autofillBtn" type="button" style="width:100%">⚡ Auto-fill from question bank</button>
+      <button type="button" class="next show" id="p8autofillBtn" style="width:100%">⚡ Auto-fill from question bank</button>
     </div>
 
     <div id="p8list" style="margin-top:12px"></div>
@@ -1808,24 +1887,24 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
   <!-- BOOKMARK BROWSER -->
   <section class="screen" id="bmBrowser">
     <div class="top">
-      <button class="iconbtn" id="bmBack" type="button" aria-label="Back">←</button>
+      <button type="button" class="iconbtn" id="bmBack" aria-label="Back">←</button>
       <b style="font-size:17px">Bookmarks</b>
-      <button class="iconbtn" id="bmRefresh" type="button" aria-label="Refresh">↻</button>
+      <button type="button" class="iconbtn" id="bmRefresh" aria-label="Refresh">↻</button>
     </div>
     <h1>Saved questions</h1>
     <p class="sub" id="bmSub">Search and drill your bookmarked questions across every exam.</p>
     <input class="tsr" id="bmSearch" placeholder="Search bookmarks by question or subject…">
     <div class="p8-exam-pills" id="bmExams"></div>
-    <button class="next show" id="bmPracticeAll" type="button" style="width:100%;margin:10px 0 14px">▶ Practise shown bookmarks</button>
+    <button type="button" class="next show" id="bmPracticeAll" style="width:100%;margin:10px 0 14px">▶ Practise shown bookmarks</button>
     <div id="bmList"></div>
   </section>
 
   <!-- QUIZ -->
   <section class="screen" id="quiz">
     <div class="top">
-      <button class="iconbtn" id="back" aria-label="Back">←</button>
+      <button type="button" class="iconbtn" id="back" aria-label="Back">←</button>
       <div class="meta" style="gap:14px">
-        <button class="iconbtn" id="finBtn">✓ End</button><button class="iconbtn" id="autoAdvBtn" type="button" aria-label="Auto advance" title="Auto-advance after answer">⚡</button><button class="iconbtn" id="sndBtn" type="button" aria-label="Toggle sound" title="Sound feedback">🔊</button><button class="iconbtn" id="fsBtn" aria-label="Text size">Aa</button><button class="iconbtn lang" id="langBtn">हिं / EN</button>
+        <button type="button" class="iconbtn" id="finBtn">✓ End</button><button type="button" class="iconbtn" id="autoAdvBtn" aria-label="Auto advance" title="Auto-advance after answer">⚡</button><button type="button" class="iconbtn" id="sndBtn" aria-label="Toggle sound" title="Sound feedback">🔊</button><button type="button" class="iconbtn" id="ttsBtn" aria-label="Read question aloud" title="Read aloud (EN / HI)">🔈</button><button type="button" class="iconbtn" id="fsBtn" aria-label="Text size">Aa</button><button type="button" class="iconbtn lang" id="langBtn">हिं / EN</button>
         <span class="flame" id="flame"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.5-2-1-2.5C16 9 19 11 19 15a7 7 0 0 1-14 0c0-6 6-8 7-13z"/></svg><span id="streak">0</span></span>
         <div class="ring" id="ring"><svg width="46" height="46" viewBox="0 0 46 46"><circle class="bg" cx="23" cy="23" r="18"/><circle class="fg" id="fg" cx="23" cy="23" r="18"/></svg><em id="sec">30</em></div>
       </div>
@@ -1833,18 +1912,18 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
     <div class="bar"><div id="prog"></div></div>
     <div class="meta"><span class="pill" id="count"></span><span class="pill" id="rule"></span></div>
     <div class="qwrap"><div class="card" id="card"></div></div>
-    <div class='pnav'><button class='next alt show' id='prevq'>← Prev</button><button class="next show" id="next">Next question</button></div>
+    <div class='pnav'><button type="button" class='next alt show' id='prevq'>← Prev</button><button type="button" class="next show" id="next">Next question</button></div>
   </section>
   <section class='screen' id='exam'>
-    <div class='top'><button class='iconbtn' id='xback' aria-label='Back'>←</button><div class='meta' style='gap:8px'><button class='iconbtn' id='xlang'>हिं</button><button class='iconbtn' id='xpal'>▦ <span id='xcnt'></span></button><div class='ring' id='xring'><svg width='46' height='46' viewBox='0 0 46 46'><circle class='bg' cx='23' cy='23' r='18'/><circle class='fg' id='xfg' cx='23' cy='23' r='18'/></svg><em id='xsec'></em></div><button class='next show' id='xsub' style='width:auto;margin:0;padding:10px 14px;font-size:14px'>Submit</button></div></div>
+    <div class='top'><button type="button" class='iconbtn' id='xback' aria-label='Back'>←</button><div class='meta' style='gap:8px'><button type="button" class='iconbtn' id='xlang'>हिं</button><button type="button" class='iconbtn' id='xpal'>▦ <span id='xcnt'></span></button><div class='ring' id='xring'><svg width='46' height='46' viewBox='0 0 46 46'><circle class='bg' cx='23' cy='23' r='18'/><circle class='fg' id='xfg' cx='23' cy='23' r='18'/></svg><em id='xsec'></em></div><button type="button" class='next show' id='xsub' style='width:auto;margin:0;padding:10px 14px;font-size:14px'>Submit</button></div></div>
     <div class='bar'><div id='xprog'></div></div>
-    <button type='button' class='qpaper' id='xpaper'>Question paper</button>
+    <button type="button" type='button' class='qpaper' id='xpaper'>Question paper</button>
     <div class='xnavs'><div class='parts' id='xparts' hidden></div><div class='strip' id='xstrip'></div></div>
     <div class='meta'><span class='pill' id='xcount'></span><span class='pill' id='xq'></span><span class='pill' id='xrule'></span></div>
     <div class='qwrap'><div class='card' id='xcard'></div></div>
     <div class='xact'>
-      <div class='xrow'><button class='next alt show' id='xprev'>← Prev</button><button class='next show' id='xnext'>Save &amp; Next →</button></div>
-      <div class='xrow s'><button class='next alt show' id='xmark'>⚐ Review</button><button class='next alt show' id='xbm'>☆ Bookmark</button><button class='next alt show' id='xclr'>✕ Clear</button><button class='next alt show' id='xskip'>Skip ⏭</button></div>
+      <div class='xrow'><button type="button" class='next alt show' id='xprev'>← Prev</button><button type="button" class='next show' id='xnext'>Save &amp; Next →</button></div>
+      <div class='xrow s'><button type="button" class='next alt show' id='xmark'>⚐ Review</button><button type="button" class='next alt show' id='xbm'>☆ Bookmark</button><button type="button" class='next alt show' id='xclr'>✕ Clear</button><button type="button" class='next alt show' id='xskip'>Skip ⏭</button></div>
     </div>
   </section>
   <!-- RESULT -->
@@ -1852,15 +1931,62 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
     <h1 id="rTitle">Nice work</h1>
     <p class="sub" id="rSub"></p>
     <div class="score"><svg width="200" height="200" viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="88"/><circle class="fg" id="sring" cx="100" cy="100" r="88"/></svg><div><b id="sNum">0</b><small id="sOf"></small></div></div>
-    <div class="row ract"><button class="next" id="drillW" type="button" hidden>Wrong only</button><button class="next alt" id="drillU" type="button" hidden>Left blank</button><button class="next alt" id="drillS" type="button" hidden>Slowest</button><button class="next alt" id="drillH" type="button" hidden>Changes that hurt</button><button class="next alt" id="rbk" style="flex:1 1 100%">Back to topics</button><button class="next alt" id="home2" data-i="ch_exam">Home</button><button class="next" id="again" data-i="again">Retry</button></div>
+    <div class="row ract"><button type="button" class="next" id="drillW" hidden>Wrong only</button><button type="button" class="next alt" id="drillU" hidden>Left blank</button><button type="button" class="next alt" id="drillS" hidden>Slowest</button><button type="button" class="next alt" id="drillH" hidden>Changes that hurt</button><button type="button" class="next alt" id="rbk" style="flex:1 1 100%">Back to topics</button><button type="button" class="next alt" id="home2" data-i="ch_exam">Home</button><button type="button" class="next" id="again" data-i="again">Retry</button></div>
     <div class="stats" id="stats"></div>
     <div id="ana"></div><div id="rvw"></div>
   </section>
 </div>
 <div class="sheet" id="sheet"></div>
-<nav class='tabs' id='tabs'><button data-tb='exams' class='on'><i>📚</i><span>Exams</span></button><button data-tb='rev'><i>🔁</i><span>Revise</span></button><button data-tb='prog'><i>📊</i><span>Progress</span></button><button data-tb='p6'><i>✨</i><span>Phase 6</span></button></nav>
+<nav class='tabs' id='tabs'><button type="button" data-tb='exams' class='on'><i>📚</i><span>Exams</span></button><button type="button" data-tb='rev'><i>🔁</i><span>Revise</span></button><button type="button" data-tb='prog'><i>📊</i><span>Progress</span></button><button type="button" data-tb='p6'><i>✨</i><span>Phase 6</span></button></nav>
 <div class="toast" id="toast"></div>
-</div><script src="./app_core.js" defer></script><script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller&&typeof toast==='function')toast('Update ready! Reopen app to use the latest version.');});});}).catch(console.warn);});</script>
+</div><script src="./app_core.js" defer></script><script>(function(){
+  if(!('serviceWorker' in navigator))return;
+  if(!(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))return;
+  let refreshing=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(refreshing)return;
+    refreshing=true;
+    location.reload();
+  });
+  function showUpdateBanner(worker){
+    if(document.getElementById('swUpdateBanner'))return;
+    const b=document.createElement('div');
+    b.id='swUpdateBanner';
+    b.setAttribute('role','status');
+    b.style.cssText='position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:#101528;color:#fff;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 12px 30px rgba(16,21,40,.35);';
+    const txt=document.createElement('span');
+    txt.textContent='Update ready';
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.textContent='Reload now';
+    btn.style.cssText='border:0;border-radius:999px;padding:6px 12px;background:#3b6df0;color:#fff;font:700 12px/1 system-ui,sans-serif;cursor:pointer;';
+    btn.addEventListener('click',()=>{
+      btn.disabled=true;
+      btn.textContent='Updating…';
+      worker.postMessage({type:'SKIP_WAITING'});
+    });
+    const x=document.createElement('button');
+    x.type='button';
+    x.setAttribute('aria-label','Dismiss update notice');
+    x.textContent='×';
+    x.style.cssText='border:0;background:transparent;color:#cbd5e1;font:700 18px/1 system-ui,sans-serif;padding:0 4px;cursor:pointer;';
+    x.addEventListener('click',()=>b.remove());
+    b.append(txt,btn,x);
+    document.body.appendChild(b);
+  }
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js').then(reg=>{
+      if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
+      reg.addEventListener('updatefound',()=>{
+        const nw=reg.installing;
+        if(!nw)return;
+        nw.addEventListener('statechange',()=>{
+          if(nw.state==='installed'&&navigator.serviceWorker.controller)showUpdateBanner(nw);
+        });
+      });
+    }).catch(console.warn);
+  });
+})();</script>
 
 <script src="./pyq_mpsi_2026.js" defer></script>
 
@@ -2030,29 +2156,374 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
 
 
 <script>
-window.__applyUnitFilter=function(){
-  var inp=document.querySelector('.usearch');
-  var q=inp?(inp.value||'').toLowerCase().trim():'';
-  var activeBtn=document.querySelector('.ufilter button.on');
-  var mode=activeBtn?activeBtn.getAttribute('data-uf'):'all';
-  document.querySelectorAll('button[data-s^="hunit"],button[data-s^="hworld"]').forEach(function(c){
-    var s=c.getAttribute('data-s')||'';
-    var isPyq=s.endsWith(':PYQ');
-    var modeHide=(mode==='fresh'&&isPyq)||(mode==='pyq'&&!isPyq);
-    var txtHide=q&&c.innerText.toLowerCase().indexOf(q)===-1;
-    c.classList.toggle('uf-hide',modeHide||txtHide);
+(function(){
+  var timer=null;
+  window.__applyUnitFilter=function(){
+    var inp=document.querySelector('.usearch');
+    var q=inp?(inp.value||'').toLowerCase().trim():'';
+    var activeBtn=document.querySelector('.ufilter button.on');
+    var mode=activeBtn?activeBtn.getAttribute('data-uf'):'all';
+    document.querySelectorAll('button[data-s^="hunit"],button[data-s^="hworld"]').forEach(function(c){
+      var s=c.getAttribute('data-s')||'';
+      var isPyq=s.endsWith(':PYQ');
+      var modeHide=(mode==='fresh'&&isPyq)||(mode==='pyq'&&!isPyq);
+      var hay=c.dataset.search;
+      if(hay===undefined){
+        hay=(c.textContent||'').toLowerCase().replace(/\s+/g,' ').trim();
+        c.dataset.search=hay;
+      }
+      var txtHide=q&&hay.indexOf(q)===-1;
+      c.classList.toggle('uf-hide',modeHide||txtHide);
+    });
+  };
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest&&e.target.closest('.ufilter button[data-uf]');
+    if(!btn)return;
+    var bar=btn.closest('.ufilter');
+    bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===btn);});
+    window.__applyUnitFilter();
   });
-};
-document.addEventListener('click',function(e){
-  var btn=e.target.closest&&e.target.closest('.ufilter button[data-uf]');
-  if(!btn)return;
-  var bar=btn.closest('.ufilter');
-  bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===btn);});
-  window.__applyUnitFilter();
-});
-document.addEventListener('input',function(e){
-  if(!e.target||!e.target.classList||!e.target.classList.contains('usearch'))return;
-  window.__applyUnitFilter();
-});
+  document.addEventListener('input',function(e){
+    if(!e.target||!e.target.classList||!e.target.classList.contains('usearch'))return;
+    clearTimeout(timer);
+    timer=setTimeout(window.__applyUnitFilter,150);
+  });
+})();
 </script>
+
+<script>
+(function(){
+  var CACHE_PREFIX='pariksha-';
+  var BANKS=[
+    ['pyq_mpsi_2026.js','MPSI 2026 PYQs',0.25],
+    ['mpsi_history.js','MPSI History',0.79],
+    ['bank_polity.js','Polity (900 Qs)',1.14],
+    ['mpsi_economy.js','MPSI Economy',0.39],
+    ['mpsi_scitech.js','MPSI Sci & Tech',0.60],
+    ['mpsi_society.js','MPSI Society',0.70],
+    ['mpsi_modern_india.js','MPSI Modern India',0.51],
+    ['mpsi_social_justice.js','MPSI Social Justice',0.55],
+    ['mpsi_environment.js','MPSI Environment',0.84],
+    ['hprof_unit1.js','AP Unit 1',0.80],
+    ['hprof_unit2.js','AP Unit 2',1.02],
+    ['hprof_unit3.js','AP Unit 3',1.29],
+    ['hprof_unit4.js','AP Unit 4',1.60],
+    ['hprof_unit5.js','AP Unit 5',1.36],
+    ['hprof_unit6.js','AP Unit 6',1.37],
+    ['hprof_unit7.js','AP Unit 7',1.41],
+    ['hprof_unit8.js','AP Unit 8',1.31],
+    ['hprof_world1.js','AP Unit 9 Pt 1',0.11],
+    ['hprof_world2.js','AP Unit 9 Pt 2',1.18],
+    ['hprof_unit10.js','AP Unit 10',1.53]
+  ];
+  var TOTAL_MB=BANKS.reduce(function(s,b){return s+b[2];},0);
+  var badge=document.getElementById('opBadge');
+  var bar=document.getElementById('opBar');
+  var status=document.getElementById('opStatus');
+  var list=document.getElementById('opList');
+  var dlBtn=document.getElementById('opDownloadBtn');
+  var clrBtn=document.getElementById('opClearBtn');
+  if(!badge||!dlBtn||!clrBtn)return;
+
+  function activeCache(){
+    if(!('caches' in window))return Promise.resolve(null);
+    return caches.keys().then(function(keys){
+      var match=keys.filter(function(k){return k.indexOf(CACHE_PREFIX)===0;}).sort().pop()||keys[0];
+      return match?caches.open(match):caches.open('pariksha-phase8-v43');
+    });
+  }
+
+  function refresh(){
+    if(!('caches' in window)){
+      badge.textContent='Unavailable';
+      status.textContent='Offline caching requires HTTPS or localhost.';
+      dlBtn.disabled=true;
+      clrBtn.disabled=true;
+      return;
+    }
+    return activeCache().then(function(cache){
+      if(!cache)return;
+      return Promise.all(BANKS.map(function(b){
+        return cache.match('./'+b[0]).then(function(r){return Boolean(r);});
+      })).then(function(hits){
+        var done=0,mb=0;
+        var rows='';
+        BANKS.forEach(function(b,i){
+          if(hits[i]){done++;mb+=b[2];}
+          rows+='<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--line-soft,rgba(16,21,40,.06))">'
+            +'<span>'+(hits[i]?'<span style="color:var(--ok,#16a34a);font-weight:700">✓</span> ':'<span style="color:var(--muted,#636b84)">○</span> ')+b[1]+'</span>'
+            +'<span style="color:var(--muted,#636b84)">'+b[2].toFixed(2)+' MB</span></div>';
+        });
+        list.innerHTML=rows;
+        badge.textContent=done+'/'+BANKS.length+' cached';
+        bar.style.width=Math.round((done/BANKS.length)*100)+'%';
+        status.textContent=(done===BANKS.length)
+          ?'All banks cached offline ('+mb.toFixed(1)+' MB).'
+          :mb.toFixed(1)+' / '+TOTAL_MB.toFixed(1)+' MB cached offline.';
+        dlBtn.textContent=(done===BANKS.length)?'All cached ✓':'Download all';
+      });
+    });
+  }
+
+  dlBtn.addEventListener('click',function(){
+    if(!('caches' in window))return;
+    dlBtn.disabled=true;
+    clrBtn.disabled=true;
+    var ok=0,fail=0;
+    activeCache().then(function(cache){
+      var i=0;
+      function next(){
+        if(i>=BANKS.length){
+          dlBtn.disabled=false;
+          clrBtn.disabled=false;
+          refresh().then(function(){
+            status.textContent=fail
+              ?'Downloaded '+ok+' banks; '+fail+' failed (check connection).'
+              :'All '+BANKS.length+' banks ready offline ('+TOTAL_MB.toFixed(1)+' MB).';
+          });
+          return;
+        }
+        var b=BANKS[i++];
+        status.textContent='Caching '+b[1]+' ('+i+'/'+BANKS.length+')…';
+        bar.style.width=Math.round(((i-1)/BANKS.length)*100)+'%';
+        cache.match('./'+b[0]).then(function(hit){
+          if(hit){ok++;next();return;}
+          fetch('./'+b[0]).then(function(r){
+            if(!r.ok)throw new Error('HTTP '+r.status);
+            return cache.put('./'+b[0],r);
+          }).then(function(){ok++;next();}).catch(function(){fail++;next();});
+        });
+      }
+      next();
+    });
+  });
+
+  clrBtn.addEventListener('click',function(){
+    if(!('caches' in window))return;
+    if(!window.confirm('Clear cached question banks? Your progress, bookmarks, and notes stay safe.'))return;
+    clrBtn.disabled=true;
+    activeCache().then(function(cache){
+      return Promise.all(BANKS.slice(1).map(function(b){return cache.delete('./'+b[0]);}));
+    }).then(function(){
+      clrBtn.disabled=false;
+      refresh();
+    });
+  });
+
+  if(document.readyState==='complete')refresh();
+  else window.addEventListener('load',refresh,{once:true});
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest&&e.target.closest('[data-tab],[data-go],.nav button,#p5analyticsBtn');
+    if(t)setTimeout(refresh,150);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  // === 12-Week Study Activity Heatmap ===
+  function ymd(d){
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  }
+  function renderHeatmap(){
+    var grid=document.getElementById('hmGrid');
+    var sum=document.getElementById('hmSummary');
+    var tip=document.getElementById('hmTip');
+    if(!grid||!sum)return;
+    var counts={};
+    var rs=[];
+    try{
+      if(typeof D!=='undefined'&&D&&Array.isArray(D.p5Results))rs=D.p5Results;
+      else{
+        var raw=localStorage.getItem('pariksha_v2')||localStorage.getItem('pariksha');
+        if(raw){var parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.p5Results))rs=parsed.p5Results;}
+      }
+    }catch(e){}
+    rs.forEach(function(r){
+      if(!r||!r.date)return;
+      var k=String(r.date).slice(0,10);
+      var d=new Date(k);
+      if(!isNaN(d.getTime()))k=ymd(d);
+      counts[k]=(counts[k]||0)+(Number(r.n)||1);
+    });
+    var today=new Date();today.setHours(0,0,0,0);
+    var start=new Date(today);start.setDate(start.getDate()-83);
+    var totalQ=0,activeDays=0;
+    var cells=[];
+    // Arrange as 7 rows x 12 columns (column = week)
+    for(var row=0;row<7;row++){
+      for(var col=0;col<12;col++){
+        var d=new Date(start);
+        d.setDate(start.getDate()+col*7+row);
+        var key=ymd(d);
+        var cnt=counts[key]||0;
+        if(d<=today){totalQ+=cnt;if(cnt>0)activeDays++;}
+        var bg='var(--line-soft,rgba(16,21,40,.08))';
+        if(cnt>=50)bg='var(--accent,#3b6df0)';
+        else if(cnt>=25)bg='rgba(59,109,240,.80)';
+        else if(cnt>=10)bg='rgba(59,109,240,.55)';
+        else if(cnt>0)bg='rgba(59,109,240,.28)';
+        var label=d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+' · '+cnt+' Qs';
+        cells.push('<button type="button" data-hm="'+label.replace(/"/g,'&quot;')+'" aria-label="'+label.replace(/"/g,'&quot;')+'" title="'+label.replace(/"/g,'&quot;')+'" style="aspect-ratio:1/1;width:100%;border:0;border-radius:3px;padding:0;background:'+bg+';cursor:pointer"></button>');
+      }
+    }
+    grid.innerHTML=cells.join('');
+    sum.textContent=totalQ+' Qs · '+activeDays+' active days';
+  }
+  document.addEventListener('click',function(e){
+    var sq=e.target&&e.target.closest&&e.target.closest('#hmGrid button[data-hm]');
+    if(sq){var tip=document.getElementById('hmTip');if(tip)tip.textContent=sq.getAttribute('data-hm');return;}
+    var nav=e.target&&e.target.closest&&e.target.closest('[data-tab],[data-go],.nav button,#p5analyticsBtn');
+    if(nav)setTimeout(renderHeatmap,120);
+  });
+  window.__renderStudyHeatmap=renderHeatmap;
+  if(document.readyState==='complete')renderHeatmap();
+  else window.addEventListener('load',renderHeatmap,{once:true});
+
+  // === Read-Aloud (Web Speech API TTS) ===
+  var ttsBtn=document.getElementById('ttsBtn');
+  if(!ttsBtn)return;
+  if(!('speechSynthesis' in window)){
+    ttsBtn.style.display='none';
+    return;
+  }
+  function stopSpeech(){
+    try{window.speechSynthesis.cancel();}catch(e){}
+    ttsBtn.textContent='🔈';
+    ttsBtn.setAttribute('aria-pressed','false');
+  }
+  function pickText(){
+    var qEl=document.getElementById('qtxt')||document.querySelector('#quiz .q');
+    if(!qEl)return '';
+    var parts=[(qEl.textContent||'').trim()];
+    document.querySelectorAll('#quiz .opt').forEach(function(el,i){
+      var t=(el.textContent||'').replace(/\s+/g,' ').trim();
+      if(t)parts.push('Option '+String.fromCharCode(65+i)+': '+t);
+    });
+    var exp=document.querySelector('#quiz .exp.show, #quiz #exp.show');
+    if(exp){
+      var et=(exp.textContent||'').replace(/\s+/g,' ').trim();
+      if(et)parts.push('Explanation: '+et);
+    }
+    return parts.filter(Boolean).join('. ');
+  }
+  ttsBtn.addEventListener('click',function(){
+    if(window.speechSynthesis.speaking){stopSpeech();return;}
+    var txt=pickText();
+    if(!txt)return;
+    stopSpeech();
+    var u=new SpeechSynthesisUtterance(txt);
+    var isHi=/[\u0900-\u097F]/.test(txt);
+    u.lang=isHi?'hi-IN':'en-IN';
+    u.rate=0.98;
+    var voices=window.speechSynthesis.getVoices()||[];
+    var match=voices.find(function(v){return v.lang&&v.lang.toLowerCase().indexOf(isHi?'hi':'en-in')===0;})
+      ||voices.find(function(v){return v.lang&&v.lang.toLowerCase().indexOf(isHi?'hi':'en')===0;});
+    if(match)u.voice=match;
+    u.onend=stopSpeech;
+    u.onerror=stopSpeech;
+    ttsBtn.textContent='⏹';
+    ttsBtn.setAttribute('aria-pressed','true');
+    window.speechSynthesis.speak(u);
+  });
+  document.addEventListener('click',function(e){
+    var nav=e.target&&e.target.closest&&e.target.closest('#back,#finBtn,#nextBtn');
+    if(nav&&window.speechSynthesis.speaking)stopSpeech();
+  });
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stopSpeech();});
+})();
+</script>
+<div id="printSheet" aria-hidden="true"></div>
+<script>
+(function(){
+  function esc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function getText(v,idx){
+    if(Array.isArray(v))return String(v[idx]||v[0]||'').trim();
+    return idx===0?String(v||'').trim():'';
+  }
+  function todayIso(){
+    var d=new Date();
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  }
+  function getLists(){
+    var sr=(typeof D!=='undefined'&&D&&D.sr)?D.sr:{};
+    var w=(typeof D!=='undefined'&&D&&Array.isArray(D.w))?D.w:[];
+    var bm=(typeof D!=='undefined'&&D&&Array.isArray(D.bm))?D.bm:[];
+    var t=todayIso();
+    var due=Object.keys(sr).filter(function(id){return sr[id]&&sr[id].due<=t;});
+    return {due:due,wrong:w.slice(),bm:bm.slice()};
+  }
+  function resolveQ(id){
+    if(typeof ALLQ!=='undefined'&&ALLQ&&ALLQ[id])return ALLQ[id];
+    if(typeof D!=='undefined'&&D&&Array.isArray(D.customQ)){
+      return D.customQ.find(function(x){return x&&x.id===id;})||null;
+    }
+    return null;
+  }
+  function refreshCounts(){
+    var dueEl=document.getElementById('rpDueCount');
+    var wEl=document.getElementById('rpWrongCount');
+    var bEl=document.getElementById('rpBmCount');
+    if(!dueEl||!wEl||!bEl)return;
+    var l=getLists();
+    dueEl.textContent=l.due.length;
+    wEl.textContent=l.wrong.length;
+    bEl.textContent=l.bm.length;
+  }
+  function printIds(title,ids){
+    var st=document.getElementById('rpStatus');
+    var sheet=document.getElementById('printSheet');
+    if(!sheet)return;
+    if(!ids.length){
+      if(st)st.textContent='Nothing in '+title+' yet.';
+      return;
+    }
+    var found=[],missing=0;
+    ids.forEach(function(id){
+      var q=resolveQ(id);
+      if(q)found.push(q);else missing++;
+    });
+    if(!found.length){
+      if(st)st.textContent='Load the corresponding question bank first so questions can be resolved.';
+      return;
+    }
+    var now=new Date().toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+    var html='<h1>Pariksha — '+esc(title)+'</h1>'
+      +'<p class="ps-meta">'+found.length+' questions · Generated '+esc(now)+(missing?' · '+missing+' unloaded bank item(s) skipped':'')+'</p>';
+    found.forEach(function(q,idx){
+      var qEn=getText(q.q,0), qHi=getText(q.q,1);
+      var opts=Array.isArray(q.o)?q.o:[];
+      var exp=getText(q.e,0);
+      html+='<div class="ps-item">'
+        +'<p class="ps-q">'+(idx+1)+'. '+esc(qEn)+'</p>'
+        +(qHi&&qHi!==qEn?'<p class="ps-qhi">'+esc(qHi)+'</p>':'')
+        +'<ol class="ps-opts" type="A">';
+      opts.forEach(function(o,oi){
+        var oe=getText(o,0), oh=getText(o,1);
+        html+='<li'+(oi===q.a?' class="ok"':'')+'>'+esc(oe)+(oh&&oh!==oe?' — '+esc(oh):'')+(oi===q.a?' ✓':'')+'</li>';
+      });
+      html+='</ol>'+(exp?'<p class="ps-exp"><b>Explanation:</b> '+esc(exp)+'</p>':'')+'</div>';
+    });
+    sheet.innerHTML=html;
+    if(st)st.textContent='Opening print preview for '+found.length+' question(s)…';
+    setTimeout(function(){window.print();},60);
+  }
+  var bDue=document.getElementById('rpPrintDue');
+  var bW=document.getElementById('rpPrintWrong');
+  var bBm=document.getElementById('rpPrintBm');
+  if(bDue)bDue.addEventListener('click',function(){printIds('Due Today (Spaced Repetition)',getLists().due);});
+  if(bW)bW.addEventListener('click',function(){printIds('Mistakes Sheet',getLists().wrong);});
+  if(bBm)bBm.addEventListener('click',function(){printIds('Bookmarked Questions',getLists().bm);});
+  if(document.readyState==='complete')refreshCounts();
+  else window.addEventListener('load',refreshCounts,{once:true});
+  document.addEventListener('click',function(e){
+    var nav=e.target&&e.target.closest&&e.target.closest('[data-tab],[data-go],.nav button,#p5analyticsBtn');
+    if(nav)setTimeout(refreshCounts,150);
+  });
+})();
+</script>
+<script src="./learning_modes.js" defer></script>
+<script src="./magic_mode.js" defer></script>
 </body></html>
