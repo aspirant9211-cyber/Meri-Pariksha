@@ -18,6 +18,10 @@
       .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
       .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
+  function readPk1(){
+    if(typeof D !== 'undefined' && D) return D;
+    return loadJSON('pk1', {});
+  }
   function isHi(){
     if(typeof lang !== 'undefined') return lang === 'hi';
     var btn = document.getElementById('lgBtn');
@@ -25,6 +29,8 @@
       var t = (btn.textContent || '').trim();
       if(t === 'EN' || t === 'En') return true;
     }
+    var pk = readPk1();
+    if(pk && pk.lang === 'hi') return true;
     return false;
   }
   function t(en, hi){ return (isHi() && hi) ? hi : (en || hi || ''); }
@@ -159,48 +165,92 @@
       seen[item.id] = 1;
       list.push(item);
     }
+    // 1. Direct global ALLQ (if exposed)
     if(typeof ALLQ !== 'undefined' && ALLQ){
       Object.keys(ALLQ).forEach(function(id){
         var r = ALLQ[id];
         push(normalizeItem(r, id, r && (r.s || r.topic || r.chapter || 'Pariksha Bank')));
       });
     }
-    if(typeof D !== 'undefined' && D && Array.isArray(D.customQ)){
-      D.customQ.forEach(function(r, i){
-        push(normalizeItem(r, 'custom_' + i, 'Custom Questions'));
+    // 2. Main Pariksha banks exposed via window.__pReg.MODES (app_core.js is wrapped in an IIFE)
+    var pReg = window.__pReg;
+    if(pReg && pReg.MODES && typeof pReg.MODES === 'object'){
+      Object.keys(pReg.MODES).forEach(function(mk){
+        var modeObj = pReg.MODES[mk];
+        if(!modeObj || !Array.isArray(modeObj.q)) return;
+        var mLabel = String(modeObj.name || mk);
+        modeObj.q.forEach(function(r, i){
+          if(!r) return;
+          var qid = r.id || (mk + i);
+          push(normalizeItem(r, qid, r.s ? (mLabel + ' · ' + r.s) : mLabel));
+        });
       });
     }
+    // 3. MPSI PYQ 2026 (loaded immediately on startup)
+    var mpyq = window.MPSI_PYQ_2026;
+    if(mpyq && typeof mpyq === 'object'){
+      Object.keys(mpyq).forEach(function(sec){
+        if(!Array.isArray(mpyq[sec])) return;
+        mpyq[sec].forEach(function(r, i){
+          push(normalizeItem(r, (r && r.id) || ('mpsi_pyq_' + sec + '_' + i), 'MPSI 2026 PYQ (Paper ' + sec + ')'));
+        });
+      });
+    }
+    // 4. Custom user questions from pk1 localStorage
+    var pk = readPk1();
+    if(pk && Array.isArray(pk.customQ)){
+      pk.customQ.forEach(function(r, i){
+        push(normalizeItem(r, (r && r.id) || ('custom_' + i), 'Custom Questions'));
+      });
+    }
+    // 5. Any dynamically loaded HPROF_* units
     Object.keys(HPROF_LABELS).forEach(function(k){
       var obj = window[k];
-      if(!obj || typeof obj !== 'object') return;
+      if(!obj || typeof obj !== 'object' || obj.__stub) return;
       Object.keys(obj).forEach(function(sec){
         if(!Array.isArray(obj[sec])) return;
         obj[sec].forEach(function(r, i){
-          push(normalizeItem(r, k + '_' + sec + '_' + i, HPROF_LABELS[k]));
+          push(normalizeItem(r, (r && r.id) || (k + '_' + sec + '_' + i), HPROF_LABELS[k]));
         });
       });
     });
+    // 6. Safety fallback: ensure Flashcards are never empty even if banks fail to load
+    if(!list.length && typeof BUILTIN_ONELINERS !== 'undefined' && Array.isArray(BUILTIN_ONELINERS)){
+      BUILTIN_ONELINERS.forEach(function(it, i){
+        push({
+          id: 'bo_fc_' + i,
+          s: it.s || 'GK',
+          group: 'Built-in Quick Deck',
+          qEn: it.qEn, qHi: it.qHi,
+          ansEn: it.ansEn, ansHi: it.ansHi,
+          eEn: it.eEn || '', eHi: it.eHi || ''
+        });
+      });
+    }
     return list;
   }
 
   function getDueIds(all){
     var t0 = todayIso();
     var srs = getSRS();
+    var pk = readPk1();
     var set = {};
     Object.keys(srs).forEach(function(id){ if(srs[id] && srs[id].due <= t0) set[id] = 1; });
-    if(typeof D !== 'undefined' && D && D.sr){
-      Object.keys(D.sr).forEach(function(id){ if(D.sr[id] && D.sr[id].due <= t0) set[id] = 1; });
+    if(pk && pk.sr){
+      Object.keys(pk.sr).forEach(function(id){ if(pk.sr[id] && pk.sr[id].due <= t0) set[id] = 1; });
     }
     return all.filter(function(q){ return !!set[q.id]; });
   }
   function getBookmarked(all){
     var set = {};
-    if(typeof D !== 'undefined' && D && Array.isArray(D.bm)) D.bm.forEach(function(id){ set[id] = 1; });
+    var pk = readPk1();
+    if(pk && Array.isArray(pk.bm)) pk.bm.forEach(function(id){ set[id] = 1; });
     return all.filter(function(q){ return !!set[q.id]; });
   }
   function getMistakes(all){
     var set = {};
-    if(typeof D !== 'undefined' && D && Array.isArray(D.w)) D.w.forEach(function(id){ set[id] = 1; });
+    var pk = readPk1();
+    if(pk && Array.isArray(pk.w)) pk.w.forEach(function(id){ set[id] = 1; });
     return all.filter(function(q){ return !!set[q.id]; });
   }
   function extractKeyFact(exp, maxLen){

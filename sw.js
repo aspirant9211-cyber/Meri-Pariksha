@@ -1,4 +1,4 @@
-const CACHE='pariksha-phase8-v79';
+const CACHE='pariksha-phase8-v80';
 const CORE=[
   './',
   './index.html',
