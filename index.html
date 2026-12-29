@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Pariksha</title><meta name="theme-color" content="#3b6df0"><meta name="description" content="Offline-first bilingual exam preparation PWA with PYQs, practice sets, and syllabus tracking."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Pariksha"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><style>body{margin:0}button{cursor:pointer}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Pariksha</title><meta name="theme-color" content="#3b6df0"><meta name="description" content="Offline-first bilingual exam preparation PWA with PYQs, practice sets, and syllabus tracking."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Pariksha"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><style>body{margin:0}button{cursor:pointer}
 
 :root{
   --bg:#f4f6fb;
@@ -1939,7 +1939,7 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
 <div class="sheet" id="sheet"></div>
 <nav class='tabs' id='tabs'><button type="button" data-tb='exams' class='on'><i>📚</i><span>Exams</span></button><button type="button" data-tb='rev'><i>🔁</i><span>Revise</span></button><button type="button" data-tb='prog'><i>📊</i><span>Progress</span></button><button type="button" data-tb='p6'><i>✨</i><span>Phase 6</span></button></nav>
 <div class="toast" id="toast"></div>
-</div><script src="./app_core.js" defer></script><script>(function(){
+</div><script src="./app_core.js" defer></script><script src="./hindi_patch.js" defer></script><script>(function(){
   if(!('serviceWorker' in navigator))return;
   if(!(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))return;
   let refreshing=false;
@@ -1953,12 +1953,12 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
     const b=document.createElement('div');
     b.id='swUpdateBanner';
     b.setAttribute('role','status');
-    b.style.cssText='position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:#101528;color:#fff;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 12px 30px rgba(16,21,40,.35);';
+    b.style.cssText='position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:#101528;color:#fff;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 12px 30px rgba(16,21,40,.35);white-space:nowrap;max-width:94vw;';
     const txt=document.createElement('span');
-    txt.textContent='Update ready';
+    txt.textContent='New version available — tap to refresh';
     const btn=document.createElement('button');
     btn.type='button';
-    btn.textContent='Reload now';
+    btn.textContent='Refresh';
     btn.style.cssText='border:0;border-radius:999px;padding:6px 12px;background:#3b6df0;color:#fff;font:700 12px/1 system-ui,sans-serif;cursor:pointer;';
     btn.addEventListener('click',()=>{
       btn.disabled=true;
@@ -1974,8 +1974,9 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
     b.append(txt,btn,x);
     document.body.appendChild(b);
   }
+  window.__showParikshaUpdate=showUpdateBanner;
   window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./sw.js').then(reg=>{
+    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
       if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
       reg.addEventListener('updatefound',()=>{
         const nw=reg.installing;
@@ -1984,6 +1985,10 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
           if(nw.state==='installed'&&navigator.serviceWorker.controller)showUpdateBanner(nw);
         });
       });
+      const check=()=>{try{reg.update();}catch(_){}};
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check();});
+      window.addEventListener('online',check);
+      setInterval(check,30*60*1000);
     }).catch(console.warn);
   });
 })();</script>
@@ -2526,4 +2531,12 @@ window.__loadHprofUnit=function(globalName,fileName,cb){
 </script>
 <script src="./learning_modes.js" defer></script>
 <script src="./magic_mode.js" defer></script>
+<script src="./mains_tools.js" defer></script>
+<script src="./pocket_swipe.js" defer></script>
+<script src="./warmup.js" defer></script>
+<script src="./mpsi_arena.js" defer></script>
+<script src="./current_affairs_2026.js" defer></script>
+<script src="./speedy_ca_2026.js" defer></script>
+<script src="./speedy_monthly_2026.js" defer></script>
+<script src="./current_affairs.js" defer></script>
 </body></html>
