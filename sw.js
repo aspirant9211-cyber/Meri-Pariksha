@@ -1,4 +1,4 @@
-const CACHE='pariksha-phase8-v75';
+const CACHE='pariksha-phase8-v79';
 const CORE=[
   './',
   './index.html',
@@ -7,8 +7,8 @@ const CORE=[
   './magic_mode.js',
   './manifest.webmanifest',
   './pyq_mpsi_2026.js',
-  './icon-192.png',
-  './icon-512.png'
+  './icons/icon-192.png',
+  './icons/icon-512.png'
 ];
 const BANKS=[
   './bank_polity.js',
@@ -32,6 +32,7 @@ const BANKS=[
   './mpsi_society.js'
 ];
 
+// Non-blocking background precache with bounded concurrency so slow networks never stall install
 async function precacheBanks(){
   try{
     const cache=await caches.open(CACHE);
@@ -44,7 +45,9 @@ async function precacheBanks(){
           if(hit)continue;
           const res=await fetch(url,{credentials:'same-origin'});
           if(res&&res.ok)await cache.put(url,res.clone());
-        }catch(_){}
+        }catch(_){
+          // Ignore individual failures; runtime cache-first handles retries when online
+        }
       }
     });
     await Promise.allSettled(workers);
@@ -52,18 +55,7 @@ async function precacheBanks(){
 }
 
 self.addEventListener('install',e=>{
-  e.waitUntil((async()=>{
-    const cache=await caches.open(CACHE);
-    for(const url of CORE){
-      try{
-        const response=await fetch(url,{cache:'reload'});
-        if(response&&response.ok)await cache.put(url,response.clone());
-      }catch(_){
-        if(url==='./' || url==='./index.html' || url==='./manifest.webmanifest')throw _;
-      }
-    }
-    await self.skipWaiting();
-  })());
+  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)));
 });
 
 self.addEventListener('activate',e=>{
@@ -85,22 +77,41 @@ self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
   const url=new URL(e.request.url);
   if(url.origin!==self.location.origin)return;
-  const isNav=e.request.mode==='navigate'||url.pathname.endsWith('/')||url.pathname.endsWith('/index.html');
+
+  const isNav=e.request.mode==='navigate'||url.pathname.endsWith('/')||url.pathname.endsWith('/index.html')||url.pathname.endsWith('/manifest.webmanifest');
+
   if(isNav){
-    e.respondWith(fetch(e.request).then(r=>{
-      if(r&&r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}
-      return r;
-    }).catch(()=>caches.match(e.request).then(m=>m||caches.match('./index.html'))));
+    e.respondWith(
+      fetch(e.request)
+        .then(r=>{
+          if(r&&r.ok){
+            const copy=r.clone();
+            caches.open(CACHE).then(c=>c.put(e.request,copy));
+          }
+          return r;
+        })
+        .catch(()=>caches.match(e.request).then(m=>m||caches.match('./index.html')))
+    );
     return;
   }
-  e.respondWith(caches.match(e.request).then(cached=>{
-    if(cached)return cached;
-    return fetch(e.request).then(r=>{
-      if(r&&r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}
-      return r;
-    }).catch(()=>new Response('Offline: resource not cached yet.',{
-      status:503,statusText:'Service Unavailable',
-      headers:{'Content-Type':'text/plain; charset=utf-8'}
-    }));
-  }));
+
+  // Cache-first for banks, scripts, and icons; never return index.html for non-HTML assets
+  e.respondWith(
+    caches.match(e.request).then(cached=>{
+      if(cached)return cached;
+      return fetch(e.request)
+        .then(r=>{
+          if(r&&r.ok){
+            const copy=r.clone();
+            caches.open(CACHE).then(c=>c.put(e.request,copy));
+          }
+          return r;
+        })
+        .catch(()=>new Response('Offline: resource not cached yet.',{
+          status:503,
+          statusText:'Service Unavailable',
+          headers:{'Content-Type':'text/plain; charset=utf-8'}
+        }));
+    })
+  );
 });
