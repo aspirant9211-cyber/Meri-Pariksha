@@ -7,7 +7,7 @@
 (function(){
   'use strict';
 
-  var APP_VERSION = 'pariksha-phase8-v88';
+  var APP_VERSION = 'pariksha-phase8-v91';
   var BACKUP_KEYS = [
     'pk1',
     'pariksha_flash_srs_v1',
@@ -46,6 +46,8 @@
   }
   function readPk1(){ return loadJSON('pk1', {}); }
   function isHi(){
+    var hl = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+    if(hl === 'hi') return true;
     var btn = document.getElementById('lgBtn');
     if(btn){
       var tx = (btn.textContent || '').trim();
@@ -670,7 +672,7 @@
       +     '<span class="mt-tile-s">Search &amp; export printable PDF sheet</span>'
       +   '</button>'
       +   '<button type="button" class="mt-tile" data-open-mt="backup">'
-      +     '<span class="mt-badge">v88</span>'
+      +     '<span class="mt-badge">v91</span>'
       +     '<span class="mt-tile-ico">🔄</span>'
       +     '<span class="mt-tile-t">Backup &amp; Updates</span>'
       +     '<span class="mt-tile-s">JSON sync &amp; offline cache control</span>'

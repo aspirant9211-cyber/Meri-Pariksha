@@ -8,6 +8,41 @@
   'use strict';
 
   var CA_KEY = 'pariksha_ca_v1';
+  var STATIC_COUNTS = { mp: 391, india: 464, intl: 145, speedy_mcq: 787, speedy_liner: 858 };
+  var CA_SCRIPTS = ['./current_affairs_2026.js', './speedy_ca_2026.js', './speedy_monthly_2026.js'];
+  var _caLoadState = 0; // 0=idle, 1=loading, 2=loaded
+  var _caLoadCallbacks = [];
+
+  function loadScriptOnce(src){
+    return new Promise(function(resolve){
+      if(document.querySelector('script[data-ca-src="' + src + '"]')) return resolve(true);
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.setAttribute('data-ca-src', src);
+      s.onload = function(){ resolve(true); };
+      s.onerror = function(){ resolve(false); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function ensureCaLoaded(cb){
+    if(window.CA_2026 && window.SPEEDY_CA_2026 && window.SPEEDY_MONTHLY_2026){
+      _caLoadState = 2;
+      if(cb) cb(true);
+      return;
+    }
+    if(cb) _caLoadCallbacks.push(cb);
+    if(_caLoadState === 1) return;
+    _caLoadState = 1;
+    Promise.all(CA_SCRIPTS.map(loadScriptOnce)).then(function(){
+      _caLoadState = (window.CA_2026 && window.SPEEDY_CA_2026 && window.SPEEDY_MONTHLY_2026) ? 2 : 0;
+      var q = _caLoadCallbacks.slice();
+      _caLoadCallbacks = [];
+      updateHomeBanner();
+      q.forEach(function(fn){ try{ fn(_caLoadState === 2); }catch(_){} });
+    });
+  }
   var SUBS = [
     { key: 'mp',            icon: '🏛️', en: 'MP Special',              hi: 'म.प्र. विशेष',             color: '#ea580c' },
     { key: 'india',         icon: '🇮🇳', en: 'India & National',        hi: 'भारत एवं राष्ट्रीय',        color: '#0284c7' },
@@ -54,7 +89,7 @@
       meta: {
         period: (base.meta && base.meta.period) || 'Jul–Dec 2026',
         verified: (base.meta && base.meta.verified) || '29 Dec 2026',
-        total: mp.length + india.length + intl.length + sm.length + sl.length,
+        total: (mp.length + india.length + intl.length + sm.length + sl.length) || (STATIC_COUNTS.mp + STATIC_COUNTS.india + STATIC_COUNTS.intl + STATIC_COUNTS.speedy_mcq + STATIC_COUNTS.speedy_liner),
         counts: { mp: mp.length, india: india.length, intl: intl.length, speedy_mcq: sm.length, speedy_liner: sl.length }
       },
       mp: mp,
@@ -68,11 +103,17 @@
 
   function isHi(){
     try{
-      if(document.documentElement.classList.contains('hi')) return true;
+      var hl = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+      if(hl === 'hi') return true;
+      if(hl === 'en'){
+        var b0 = document.getElementById('lgBtn');
+        if(b0 && (b0.textContent || '').trim().toUpperCase() === 'EN') return true;
+        return false;
+      }
       var btn = document.getElementById('lgBtn');
-      if(btn && /EN/i.test(btn.textContent || '') && !/हिं/.test(btn.textContent || '')) return true;
-      var lg = localStorage.getItem('pk_lang') || localStorage.getItem('lang') || '';
-      if(lg === 'hi') return true;
+      if(btn && (btn.textContent || '').trim().toUpperCase() === 'EN') return true;
+      var pk = JSON.parse(localStorage.getItem('pk1') || '{}');
+      if(pk && pk.lang === 'hi') return true;
     }catch(_){}
     return state && state.lang === 'hi';
   }
@@ -270,7 +311,7 @@
       + '.ca-banner-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;flex-wrap:wrap;font-size:11.5px;opacity:.82}'
       + '.ca-mini-link{background:none;border:1px solid rgba(15,23,42,.18);color:inherit;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600;cursor:pointer}'
       + 'body.dark .ca-mini-link,html.dark .ca-mini-link,[data-theme="dark"] .ca-mini-link{border-color:rgba(255,255,255,.2)}'
-      + '.ca-ov{position:fixed;inset:0;z-index:9940;background:rgba(15,23,42,.64);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:10px}'
+      + '.ca-ov{position:fixed;inset:0;z-index:9940;background:rgba(15,23,42,.72);display:none;align-items:center;justify-content:center;padding:10px}'
       + '.ca-ov.open{display:flex}'
       + '.ca-dlg{width:100%;max-width:760px;max-height:94vh;background:var(--bg,#f8fafc);color:var(--text,#0f172a);border-radius:18px;border:1px solid rgba(15,23,42,.14);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 55px rgba(0,0,0,.35)}'
       + 'body.dark .ca-dlg,html.dark .ca-dlg,[data-theme="dark"] .ca-dlg{background:#0f172a;color:#f1f5f9;border-color:rgba(255,255,255,.12)}'
@@ -382,12 +423,25 @@
     state.view = 'hub';
     // Sync language loosely with main app toggle if user switched it
     try{
-      if(document.documentElement.classList.contains('hi')) state.lang = 'hi';
+      state.lang = isHi() ? 'hi' : 'en';
     }catch(_){}
     var ov = ensureModal();
     ov.classList.add('open');
     document.body.style.overflow = 'hidden';
-    render();
+    if(_caLoadState === 2 || (window.CA_2026 && window.SPEEDY_CA_2026 && window.SPEEDY_MONTHLY_2026)){
+      _caLoadState = 2;
+      render();
+    } else {
+      var body = ov.querySelector('#caBody');
+      var foot = ov.querySelector('#caFoot');
+      if(body) body.innerHTML = '<div style="text-align:center;padding:42px 16px"><div style="font-size:32px;margin-bottom:8px">⚡</div><div style="font-size:15px;font-weight:800">' + esc(state.lang === 'hi' ? 'समसामयिकी लोड हो रही है...' : 'Loading Current Affairs (offline ready)...') + '</div><div style="font-size:12px;opacity:.7;margin-top:6px">2,645 MCQs</div></div>';
+      if(foot) foot.innerHTML = '';
+      ensureCaLoaded(function(ok){
+        if(!state.open) return;
+        if(ok) render();
+        else if(body) body.innerHTML = '<div style="text-align:center;padding:36px 16px"><div style="font-size:14px;font-weight:700">' + esc(state.lang === 'hi' ? 'ऑफ़लाइन कैश तैयार होने के लिए एक बार इंटरनेट से खोलें।' : 'Please connect once so offline cache can finish saving.') + '</div></div>';
+      });
+    }
   }
 
   function closeCA(){
@@ -447,7 +501,7 @@
 
     var tabsHtml = '<div class="ca-tabs">';
     SUBS.forEach(function(s){
-      var cnt = (getData()[s.key] || []).length;
+      var _arr = getData()[s.key] || []; var cnt = _arr.length || STATIC_COUNTS[s.key] || 0;
       tabsHtml += '<button type="button" class="ca-tab' + (state.activeSub === s.key ? ' active' : '') + '" data-sub="' + s.key + '">'
         + s.icon + ' ' + esc(t(s.en, s.hi)) + ' (' + cnt + ')</button>';
     });
@@ -764,7 +818,7 @@
           sp.textContent = lc ? (lc + ' items') : 'Ready to add';
         }else{
           var st = getSubStats(s.key);
-          sp.textContent = st.attempted + '/' + st.total + ' solved';
+          var _tot = st.total || STATIC_COUNTS[s.key] || 0; sp.textContent = st.attempted + '/' + _tot + (isHi() ? ' हल' : ' solved');
         }
       }
     });
@@ -784,14 +838,14 @@
     var mainSubs = SUBS.slice(0, 3);
     var speedySubs = SUBS.slice(3);
     var subHtml = mainSubs.map(function(s){
-      var cnt = (getData()[s.key] || []).length;
+      var _arr = getData()[s.key] || []; var cnt = _arr.length || STATIC_COUNTS[s.key] || 0;
       return '<button type="button" class="ca-sub-btn" data-open-ca="' + s.key + '">'
         + '<div><strong>' + s.icon + ' ' + esc(s.en) + '</strong><span data-ca-sub-stat="' + s.key + '">0/' + cnt + ' solved</span></div>'
         + '<span class="ca-sub-count" style="background:' + s.color + '">' + cnt + '</span>'
         + '</button>';
     }).join('');
     var speedyHtml = '<div class="ca-sub-row-speedy">' + speedySubs.map(function(s, idx){
-      var cnt = (getData()[s.key] || []).length;
+      var _arr = getData()[s.key] || []; var cnt = _arr.length || STATIC_COUNTS[s.key] || 0;
       var subLbl = s.isLiner ? (cnt ? (cnt + ' items') : 'Ready to add') : ('0/' + cnt + ' solved');
       return '<button type="button" class="ca-sub-btn" data-open-ca="' + s.key + '">'
         + '<div><strong>' + s.icon + ' ' + (idx + 1) + '. ' + esc(s.en) + '</strong><span data-ca-sub-stat="' + s.key + '">' + subLbl + '</span></div>'
@@ -865,8 +919,45 @@
     mountFab();
   }
 
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
-  else init();
+  function syncCaLang(){
+    var hi = isHi();
+    state.lang = hi ? 'hi' : 'en';
+    var b = document.getElementById('caBanner');
+    if(b){
+      var h3 = b.querySelector('h3');
+      if(h3) h3.innerHTML = '🗞️ ' + esc(hi ? 'समसामयिकी (CA)' : 'CURRENT AFFAIRS')
+        + ' <span class="ca-pill-tag">' + esc((getData().meta||{}).period || 'Jul–Dec 2026') + '</span>'
+        + ' <span class="ca-pill-iso">' + esc(hi ? 'अलग सेक्शन' : 'Isolated Section') + '</span>';
+      var p = b.querySelector('p');
+      if(p) p.textContent = hi
+        ? 'अलग बैंक (MP · भारत · अंतरराष्ट्रीय · Speedy MCQs · माहवार जून–नवंबर 2026) द्विभाषी व्याख्या सहित — स्थायी GS/इतिहास बैंकों में कभी नहीं मिलाया गया।'
+        : 'Separate bank (MP · India · International · Speedy MCQs · Month-wise Jun–Nov 2026) with bilingual explanations — never mixed into static GS/History banks so you can replace it anytime.';
+      SUBS.forEach(function(s, i){
+        var btn = b.querySelector('[data-open-ca="' + s.key + '"] strong');
+        if(btn){
+          btn.textContent = s.icon + ' ' + (i >= 3 ? (i - 2) + '. ' : '') + (hi ? s.hi : s.en);
+        }
+      });
+      var openBtn = b.querySelector('[data-open-ca="mp"].ca-mini-link');
+      if(openBtn) openBtn.textContent = hi ? 'हब खोलें →' : 'Open Hub →';
+      var bmBtn = b.querySelector('[data-open-ca="bm"]');
+      if(bmBtn) bmBtn.textContent = hi ? '🔖 सेव्ड' : '🔖 Saved';
+      var wrBtn = b.querySelector('[data-open-ca="wrong"]');
+      if(wrBtn) wrBtn.textContent = hi ? '⚠️ गलतियाँ' : '⚠️ Mistakes';
+      updateHomeBanner();
+    }
+    if(state.open) render();
+  }
+  try{
+    new MutationObserver(function(ms){
+      for(var i = 0; i < ms.length; i++){
+        if(ms[i].attributeName === 'lang'){ syncCaLang(); break; }
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }catch(_){}
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ init(); syncCaLang(); }, { once: true });
+  else { init(); syncCaLang(); }
 
   // Optional debug/API handle (isolated)
   window.ParikshaCA = {

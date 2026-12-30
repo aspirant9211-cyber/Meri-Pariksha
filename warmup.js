@@ -16,6 +16,8 @@
     try{ localStorage.setItem(k, JSON.stringify(v)); }catch(_){}
   }
   function isHi(){
+    var hl = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+    if(hl === 'hi') return true;
     var btn = document.getElementById('lgBtn');
     if(btn){
       var tx = (btn.textContent || '').trim();

@@ -1,4 +1,4 @@
-const CACHE='pariksha-phase8-v88';
+const CACHE='pariksha-phase8-v91';
 const CORE=[
   './',
   './index.html',
@@ -10,9 +10,6 @@ const CORE=[
   './pocket_swipe.js',
   './warmup.js',
   './mpsi_arena.js',
-  './current_affairs_2026.js',
-  './speedy_ca_2026.js',
-  './speedy_monthly_2026.js',
   './current_affairs.js',
   './manifest.webmanifest',
   './pyq_mpsi_2026.js',
@@ -20,6 +17,9 @@ const CORE=[
   './icons/icon-512.png'
 ];
 const BANKS=[
+  './current_affairs_2026.js',
+  './speedy_ca_2026.js',
+  './speedy_monthly_2026.js',
   './bank_polity.js',
   './hprof_unit1.js',
   './hprof_unit2.js',
