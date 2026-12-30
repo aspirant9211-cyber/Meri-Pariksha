@@ -345,51 +345,82 @@
     return dock;
   }
 
+  var _lastDockKey = '';
+  var _pksRaf = 0;
+  var _pksUpdating = false;
+
+  function scheduleUpdate(){
+    if(_pksUpdating || _pksRaf) return;
+    _pksRaf = requestAnimationFrame(function(){
+      _pksRaf = 0;
+      updateDockAndSwipe();
+    });
+  }
+
   function updateDockAndSwipe(){
-    var lmOv = document.getElementById('lmOverlay');
-    var isOpen = lmOv && lmOv.classList.contains('open');
-    if(fab) fab.classList.toggle('in-lm', !!isOpen);
-    if(!isOpen){
-      if(dock) dock.classList.remove('show');
-      return;
-    }
-
-    var fCard = document.getElementById('lmFCard');
-    var oCard = document.getElementById('lmOCard');
-    var d = ensureDock();
-    if(!d) return;
-
-    if(fCard){
-      attachSwipe(fCard, 'flash');
-      ensureHint(fCard, t('← Again · ↑ Flip · Easy →','← फिर से · ↑ पलटें · आसान →'));
-      var rateBtns = lmOv.querySelectorAll('[data-q]');
-      if(rateBtns.length >= 4){
-        d.innerHTML = ''
-          + '<button type="button" class="pks-dbtn bad" data-act="q1"><span>↻</span><span>'+esc(t('Again','फिर से'))+'</span></button>'
-          + '<button type="button" class="pks-dbtn warn" data-act="q2"><span>~</span><span>'+esc(t('Hard','कठिन'))+'</span></button>'
-          + '<button type="button" class="pks-dbtn ok" data-act="q3"><span>✓</span><span>'+esc(t('Good','अच्छा'))+'</span></button>'
-          + '<button type="button" class="pks-dbtn pri" data-act="q4"><span>★</span><span>'+esc(t('Easy','आसान'))+'</span></button>';
-      } else {
-        d.innerHTML = ''
-          + '<button type="button" class="pks-dbtn" data-act="prev"><span>←</span><span>'+esc(t('Prev','पिछला'))+'</span></button>'
-          + '<button type="button" class="pks-dbtn pri" data-act="flip" style="flex:1.6"><span>↕</span><span>'+esc(t('Show Answer','उत्तर देखें'))+'</span></button>'
-          + '<button type="button" class="pks-dbtn mini" data-act="pocket" title="Pocket"><span>📑</span></button>'
-          + '<button type="button" class="pks-dbtn" data-act="next"><span>→</span><span>'+esc(t('Skip','आगे'))+'</span></button>';
+    if(_pksUpdating) return;
+    _pksUpdating = true;
+    try{
+      var lmOv = document.getElementById('lmOverlay');
+      var isOpen = !!(lmOv && lmOv.classList.contains('open'));
+      if(fab && fab.classList.contains('in-lm') !== isOpen){
+        fab.classList.toggle('in-lm', isOpen);
       }
-      d.classList.add('show');
-      bindDock(d, lmOv, fCard, 'flash');
-    } else if(oCard){
-      attachSwipe(oCard, 'one');
-      ensureHint(oCard, t('← Re-queue · ↑ Reveal · Got It →','← फिर पूछें · ↑ उत्तर · याद हो गया →'));
-      d.innerHTML = ''
-        + '<button type="button" class="pks-dbtn warn" data-act="req"><span>↻</span><span>'+esc(t('Re-queue','फिर पूछें'))+'</span></button>'
-        + '<button type="button" class="pks-dbtn pri" data-act="flip" style="flex:1.3"><span>↕</span><span>'+esc(t('Reveal','पलटें'))+'</span></button>'
-        + '<button type="button" class="pks-dbtn mini" data-act="pocket" title="Pocket"><span>📑</span></button>'
-        + '<button type="button" class="pks-dbtn ok" data-act="got"><span>✓</span><span>'+esc(t('Got It','याद'))+'</span></button>';
-      d.classList.add('show');
-      bindDock(d, lmOv, oCard, 'one');
-    } else {
-      d.classList.remove('show');
+      if(!isOpen){
+        _lastDockKey = '';
+        if(dock && dock.classList.contains('show')) dock.classList.remove('show');
+        return;
+      }
+
+      var fCard = document.getElementById('lmFCard');
+      var oCard = document.getElementById('lmOCard');
+      var d = ensureDock();
+      if(!d) return;
+
+      var hiKey = isHi() ? 'hi' : 'en';
+      if(fCard){
+        attachSwipe(fCard, 'flash');
+        ensureHint(fCard, t('← Again · ↑ Flip · Easy →','← फिर से · ↑ पलटें · आसान →'));
+        var rateBtns = lmOv.querySelectorAll('[data-q]');
+        var modeKey = 'flash:' + (rateBtns.length >= 4 ? 'rate' : 'flip') + ':' + hiKey;
+        if(_lastDockKey !== modeKey){
+          _lastDockKey = modeKey;
+          if(rateBtns.length >= 4){
+            d.innerHTML = ''
+              + '<button type="button" class="pks-dbtn bad" data-act="q1"><span>↻</span><span>'+esc(t('Again','फिर से'))+'</span></button>'
+              + '<button type="button" class="pks-dbtn warn" data-act="q2"><span>~</span><span>'+esc(t('Hard','कठिन'))+'</span></button>'
+              + '<button type="button" class="pks-dbtn ok" data-act="q3"><span>✓</span><span>'+esc(t('Good','अच्छा'))+'</span></button>'
+              + '<button type="button" class="pks-dbtn pri" data-act="q4"><span>★</span><span>'+esc(t('Easy','आसान'))+'</span></button>';
+          } else {
+            d.innerHTML = ''
+              + '<button type="button" class="pks-dbtn" data-act="prev"><span>←</span><span>'+esc(t('Prev','पिछला'))+'</span></button>'
+              + '<button type="button" class="pks-dbtn pri" data-act="flip" style="flex:1.6"><span>↕</span><span>'+esc(t('Show Answer','उत्तर देखें'))+'</span></button>'
+              + '<button type="button" class="pks-dbtn mini" data-act="pocket" title="Pocket"><span>📑</span></button>'
+              + '<button type="button" class="pks-dbtn" data-act="next"><span>→</span><span>'+esc(t('Skip','आगे'))+'</span></button>';
+          }
+          bindDock(d, lmOv, fCard, 'flash');
+        }
+        if(!d.classList.contains('show')) d.classList.add('show');
+      } else if(oCard){
+        attachSwipe(oCard, 'one');
+        ensureHint(oCard, t('← Re-queue · ↑ Reveal · Got It →','← फिर पूछें · ↑ उत्तर · याद हो गया →'));
+        var oneKey = 'one:' + hiKey;
+        if(_lastDockKey !== oneKey){
+          _lastDockKey = oneKey;
+          d.innerHTML = ''
+            + '<button type="button" class="pks-dbtn warn" data-act="req"><span>↻</span><span>'+esc(t('Re-queue','फिर पूछें'))+'</span></button>'
+            + '<button type="button" class="pks-dbtn pri" data-act="flip" style="flex:1.3"><span>↕</span><span>'+esc(t('Reveal','पलटें'))+'</span></button>'
+            + '<button type="button" class="pks-dbtn mini" data-act="pocket" title="Pocket"><span>📑</span></button>'
+            + '<button type="button" class="pks-dbtn ok" data-act="got"><span>✓</span><span>'+esc(t('Got It','याद'))+'</span></button>';
+          bindDock(d, lmOv, oCard, 'one');
+        }
+        if(!d.classList.contains('show')) d.classList.add('show');
+      } else {
+        _lastDockKey = '';
+        if(d.classList.contains('show')) d.classList.remove('show');
+      }
+    } finally {
+      _pksUpdating = false;
     }
   }
 
@@ -518,8 +549,31 @@
   function init(){
     ensurePocketUI();
     updateDockAndSwipe();
-    var obs = new MutationObserver(function(){ updateDockAndSwipe(); });
-    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    var lmObs = null;
+    function attachLmObs(){
+      var lmOv = document.getElementById('lmOverlay');
+      if(!lmOv || lmObs) return !!lmOv;
+      lmObs = new MutationObserver(function(muts){
+        for(var i = 0; i < muts.length; i++){
+          var tgt = muts[i].target;
+          if(tgt && tgt.closest && (tgt.closest('#pkThumbBar') || tgt.closest('.pks-swipe-badge') || tgt.closest('.pks-swipe-hint'))) continue;
+          scheduleUpdate();
+          return;
+        }
+      });
+      lmObs.observe(lmOv, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+      return true;
+    }
+    if(!attachLmObs()){
+      // Wait only for #lmOverlay to appear, then disconnect body observer immediately!
+      var bootObs = new MutationObserver(function(){
+        if(attachLmObs()){ bootObs.disconnect(); scheduleUpdate(); }
+      });
+      bootObs.observe(document.body, { childList: true });
+    }
+    // Also re-sync dock labels on global language switch
+    new MutationObserver(function(){ _lastDockKey = ''; scheduleUpdate(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
   window.ParikshaPocket = { open: openPocket, close: closePocket };

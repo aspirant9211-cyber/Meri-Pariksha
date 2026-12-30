@@ -1449,7 +1449,7 @@
     var top = bd.best && bd.best[0] ? bd.best[0].score : null;
     strip.innerHTML = ''
       + '<div class="ma-hd"><h3>'+esc(t('MPSI Mains Arena','MPSI मेंस एरिना'))+'</h3>'
-      + '<span style="font-size:11px;font-weight:700;color:var(--muted,#64748b)">'+esc(t('7 Bilingual Tools','7 द्विभाषी टूल्स'))+'</span></div>'
+      + '<div style="display:flex;align-items:center;gap:8px"><button type="button" class="ma-pill" id="maOpenSyl" style="font-size:11px;padding:3px 9px">'+esc(t('📋 Syllabus','📋 पाठ्यक्रम'))+'</button><span style="font-size:11px;font-weight:700;color:var(--muted,#64748b)">'+esc(t('7 Bilingual Tools','7 द्विभाषी टूल्स'))+'</span></div></div>'
       + '<div class="ma-grid">'
       +   '<button type="button" class="ma-tile" data-ma="speed">'
       +     '<span class="ma-badge">16 '+esc(t('types','प्रकार'))+'</span>'
@@ -1494,6 +1494,7 @@
       +     '<span class="ma-s">'+esc(t('Assertion–Reason & multi-statement','अभिकथन–कारण व बहु-कथन'))+'</span>'
       +   '</button>'
       + '</div>';
+    var syb = strip.querySelector('#maOpenSyl'); if(syb) syb.addEventListener('click', function(){ if(window.ParikshaSyllabus) window.ParikshaSyllabus.open(); });
     strip.querySelectorAll('[data-ma]').forEach(function(btn){
       btn.addEventListener('click', function(){ openArena(btn.getAttribute('data-ma')); });
     });

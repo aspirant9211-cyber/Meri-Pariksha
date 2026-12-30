@@ -7,7 +7,7 @@
 (function(){
   'use strict';
 
-  var APP_VERSION = 'pariksha-phase8-v91';
+  var APP_VERSION = 'pariksha-phase8-v93';
   var BACKUP_KEYS = [
     'pk1',
     'pariksha_flash_srs_v1',
@@ -672,7 +672,7 @@
       +     '<span class="mt-tile-s">Search &amp; export printable PDF sheet</span>'
       +   '</button>'
       +   '<button type="button" class="mt-tile" data-open-mt="backup">'
-      +     '<span class="mt-badge">v91</span>'
+      +     '<span class="mt-badge">v93</span>'
       +     '<span class="mt-tile-ico">🔄</span>'
       +     '<span class="mt-tile-t">Backup &amp; Updates</span>'
       +     '<span class="mt-tile-s">JSON sync &amp; offline cache control</span>'
