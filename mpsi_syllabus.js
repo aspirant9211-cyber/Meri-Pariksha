@@ -121,6 +121,65 @@
     });
   }
 
+  var PYQ_RULES = [
+    { id: 'p1a_harappa', sec: 'A (Sec A)', re: /harapp|indus|mohenjo|lothal|kalibanga|prehist|paleolith|neolith|mesolith|chalcolith|vedic|rigved|बसावट|हड़प्पा|सिंधु|वैदिक|पाषाण/i },
+    { id: 'p1a_maurya', sec: 'A (Sec A)', re: /maury|ashok|chandragupta|chanakya|kautilya|arthashastra|indica|satavahana|kushan|kanishka|sunga|मौर्य|अशोक|कौटिल्य|कुषाण|सातवाहन/i },
+    { id: 'p1a_gupta', sec: 'A (Sec A)', re: /gupta|samudra|kalidas|aryabhat|harsha|banabhat|chalukya|pallava|nalanda|गुप्त|हर्षवर्धन|कालिदास|आर्यभट्ट|नालंदा/i },
+    { id: 'p1a_medieval', sec: 'A (Sec A)', re: /mughal|akbar|babur|aurangzeb|shah jahan|jahangir|sultan|delhi|khilji|tughlaq|vijayanagar|maratha|shivaji|peshwa|ibn battuta|al-biruni|panipat|मुग़ल|मुगल|अकबर|बाबर|औरंगजेब|सल्तनत|विजयनगर|मराठा|शिवाजी|पानीपत/i },
+    { id: 'p1a_bhakti', sec: 'A (Sec A)', re: /bhakti|sufi|kabir|nanak|mirabai|tulsidas|chaitanya|shankaracharya|chishti|भक्ति|सूफ़ी|सूफी|कबीर|नानक|मीराबाई|तुलसीदास/i },
+    { id: 'p1a_europe', sec: 'A (Sec A)', re: /east india|plassey|buxar|clive|hastings|dalhousie|cornwallis|wellesley|permanent settlement|ryotwari|mahalwari|subsidiary alliance|drain of wealth|प्लासी|बक्सर|डलहौजी|कार्नवालिस|रैयतवाड़ी|महालवाड़ी|स्थायी बंदोबस्त/i },
+    { id: 'p1a_1857', sec: 'A (Sec A)', re: /1857|revolt|mutiny|mangal pandey|rani lakshmibai|jhansi|brahmo|arya samaj|ram mohan|dayanand|vivekanand|phule|sati|vidyasagar|क्रांति|झांसी|लक्ष्मीबाई|ब्रह्म समाज|आर्य समाज|सती/i },
+    { id: 'p1a_national', sec: 'A (Sec A)', re: /gandhi|nehru|tilak|gokhale|congress|1885|1905|bengal partition|swadeshi|non-cooperation|civil disobedience|dandi|quit india|1942|subhas|ina|azad hind|bhagat singh|cabinet mission|mountbatten|states reorganisation|गांधी|नेहरू|तिलक|कांग्रेस|दांडी|स्वदेशी|असहयोग|भारत छोड़ो|सुभाष/i },
+    { id: 'p1a_tribes', sec: 'A (Sec A)', re: /tribe|tribal|bhil|gond|baiga|bharia|saharia|korku|kol\b|women|feminis|self-help|shg|जनजाति|भील|गोंड|बैगा|भारिया|सहरिया|कोरकू|महिला/i },
+    { id: 'p1a_demog', sec: 'A (Sec A)', re: /census|population|sex ratio|literacy|fertility|mortality|density|migration|demograph|जनगणना|जनसंख्या|लिंगानुपात|साक्षरता|प्रवास|जनांकिकी/i },
+    { id: 'p1a_society', sec: 'A (Sec A)', re: /caste|family|kinship|marriage|sanskritiz|secular|urbaniz|globaliz|diversity|culture|society|जाति|परिवार|विवाह|समाज|संस्कृति|धर्मनिरपेक्ष|नगरीकरण/i },
+    { id: 'p1b_laws', sec: 'A (Sec B)', re: /\bbns\b|\bbnss\b|\bbsa\b|\bipc\b|\bcrpc\b|evidence act|section \d+|penal code|criminal|bail|fir|धारा \d+|बीएनएस|बीएनएसएस|बीएसए|आईपीसी|सीआरपीसी|जमानत|दंड संहिता/i },
+    { id: 'p1b_women', sec: 'A (Sec B)', re: /pocso|dowry|domestic violence|child|juvenile|women|beti|matru|ladli|maternity|poshan|icds|दहेज|घरेलू हिंसा|पोक्सो|बाल|महिला|लाडली|पोषण/i },
+    { id: 'p1b_welfare', sec: 'A (Sec B)', re: /pesa|forest rights|\bfra\b|sc\/st|atrocity|ncsc|ncst|ncbc|obc|ews|reservation|scheduled caste|scheduled tribe|आरक्षण|पेसा|अनुसूचित|पिछड़ा वर्ग/i },
+    { id: 'p1b_poverty', sec: 'A (Sec B)', re: /poverty|hunger|food security|pds|nfsa|mgnrega|nrega|ration|malnutrition|गरीबी|भुखमरी|खाद्य सुरक्षा|मनरेगा|कुपोषण|राशन/i },
+    { id: 'p1b_const', sec: 'A (Sec B)', re: /article|art\.|amendment|constitution|fundamental right|dpsp|writ|parliament|president|governor|supreme court|high court|panchayat|municipality|schedule|election commission|cag|attorney|federal|lok sabha|rajya sabha|अनुच्छेद|संशोधन|संविधान|मौलिक अधिकार|नीति निदेशक|रिट|संसद|राष्ट्रपति|राज्यपाल|सर्वोच्च न्यायालय|पंचायत/i },
+    { id: 'p2a_ca', sec: 'B (Sec A)', re: /2024|2025|2026|award|nobel|padma|olympic|world cup|summit|g20|brics|cop2|exercise|operation|portal|scheme|campaign|appointed|chief minister|पुरस्कार|नोबेल|ओलंपिक|शिखर सम्मेलन|अभियान|ऑपरेशन/i },
+    { id: 'p2a_space_bio', sec: 'B (Sec A)', re: /isro|satellite|rocket|pslv|gslv|chandrayaan|aditya|gaganyaan|dna|rna|crispr|vaccine|biotech|gene|patent|copyright|gi tag|trademark|\bipr\b|इसरो|उपग्रह|चंद्रयान|गगनयान|टीका|जैव|डीएनए|पेटेंट|जीआई टैग/i },
+    { id: 'p2a_it_ai', sec: 'B (Sec A)', re: /computer|cpu|ram|rom|internet|network|protocol|http|tcp|ip address|blockchain|\bai\b|artificial intelligence|machine learning|5g|digital india|upi|aadhaar|कंप्यूटर|इंटरनेट|नेटवर्क|कृत्रिम बुद्धिमत्ता|डिजिटल इंडिया/i },
+    { id: 'p2a_env', sec: 'B (Sec A)', re: /biodiversity|national park|tiger reserve|ramsar|wetland|iucn|climate|greenhouse|ozone|pollution|aqi|acid rain|renewable|solar|wind|eia|wildlife|environment|forest|जैव विविधता|राष्ट्रीय उद्यान|बाघ|रामसर|जलवायु|प्रदूषण|ओज़ोन|सौर|पर्यावरण|वन्यजीव/i },
+    { id: 'p2a_sec', sec: 'B (Sec A)', re: /cyber|naxal|insurg|terror|border|internal security|intelligence|police|raw\b|nia\b|cbi\b|afspa|money laundering|phishing|malware|साइबर|नक्सल|आतंक|आंतरिक सुरक्षा|पुलिस|मनी लॉन्ड्रिंग/i },
+    { id: 'p2a_eco_fin', sec: 'B (Sec A)', re: /rbi|repo|crr|slr|inflation|monetary|bank|fiscal|budget|tax|gst|deficit|subsidy|आरबीआई|रेपो|मुद्रास्फीति|बैंक|राजकोषीय|बजट|जीएसटी|घाटा/i },
+    { id: 'p2a_eco_sec', sec: 'B (Sec A)', re: /agri|crop|msp|kharif|rabi|export|import|fdi|trade|wto|employment|unemployment|skill|कृषि|फसल|एमएसपी|निर्यात|आयात|रोजगार|बेरोजगारी/i },
+    { id: 'p2a_eco_macro', sec: 'B (Sec A)', re: /gdp|gnp|nnp|national income|niti aayog|five year|hdi|gini|lorenz|per capita|जीडीपी|राष्ट्रीय आय|नीति आयोग|पंचवर्षीय|प्रति व्यक्ति/i }
+  ];
+
+  var _pyqCache = null;
+  function getPyqMap(){
+    if(_pyqCache) return _pyqCache;
+    var map = {};
+    var pyq = window.MPSI_PYQ_2026;
+    if(!pyq) return map;
+    var all = (pyq.A || []).concat(pyq.B || []);
+    map._allB2 = [];
+    all.forEach(function(q){
+      var s = q.s || '';
+      if(s.indexOf('B (Sec B)') !== -1){ map._allB2.push(q); return; }
+      var txt = (Array.isArray(q.q) ? q.q.join(' ') : (q.q || '')) + ' ' + (Array.isArray(q.e) ? q.e.join(' ') : (q.e || ''));
+      for(var i = 0; i < PYQ_RULES.length; i++){
+        var r = PYQ_RULES[i];
+        if(s.indexOf(r.sec) !== -1 && r.re.test(txt)){
+          if(!map[r.id]) map[r.id] = [];
+          map[r.id].push(q);
+          break;
+        }
+      }
+    });
+    _pyqCache = map;
+    return map;
+  }
+  function pyqBadgeHtml(topicId, list){
+    var n = (list || []).length;
+    if(!n) return '';
+    var cls = n >= 5 ? 'hi' : (n >= 2 ? 'md' : 'lo');
+    var ico = n >= 5 ? '🔥 ' : (n >= 2 ? '⭐ ' : '');
+    return '<button type="button" class="sy-pyq '+cls+'" data-pyq-tid="'+esc(topicId)+'" title="'+esc(t('Tap to practice only PYQs from this topic','केवल इस विषय के PYQ हल करें'))+'">'+ico+n+' PYQ'+(n>1?'s':'')+'</button>';
+  }
+
   function injectStyles(){
     if(document.getElementById('syStyles')) return;
     var css = ''
@@ -152,14 +211,19 @@
       + '.sy-opt.ok{background:rgba(22,163,74,.14);border-color:#16a34a;color:#15803d}'
       + '.sy-opt.bad{background:rgba(220,38,38,.14);border-color:#dc2626;color:#dc2626}'
       + '.sy-exp{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(59,109,240,.08);font-size:12.5px;line-height:1.5}'
-      + '.sy-pri{background:#3b6df0;color:#fff;border:none;border-radius:10px;padding:8px 14px;font:700 13px system-ui,sans-serif;cursor:pointer}';
+      + '.sy-pri{background:#3b6df0;color:#fff;border:none;border-radius:10px;padding:8px 14px;font:700 13px system-ui,sans-serif;cursor:pointer}'
+      + '.sy-badges{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}'
+      + '.sy-pyq{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;border:none;cursor:pointer;white-space:nowrap}'
+      + '.sy-pyq.hi{background:rgba(220,38,38,.14);color:#b91c1c}'
+      + '.sy-pyq.md{background:rgba(217,119,6,.15);color:#b45309}'
+      + '.sy-pyq.lo{background:rgba(100,116,139,.14);color:#475569}';
     var st = document.createElement('style');
     st.id = 'syStyles';
     st.textContent = css;
     document.head.appendChild(st);
   }
 
-  var st = { open: false, view: 'list', filter: 'ALL', search: '', deck: [], idx: 0, topicName: '', picked: null, right: 0, wrong: 0 };
+  var st = { open: false, view: 'list', filter: 'ALL', sortPyq: false, search: '', deck: [], idx: 0, topicName: '', picked: null, right: 0, wrong: 0 };
   var ov = null;
 
   function ensureOverlay(){
@@ -228,31 +292,47 @@
             var lbl = k==='ALL' ? t('All Papers','सभी पेपर') : (k==='I' ? t('Paper I (300m)','पेपर I (300)') : t('Paper II (300m)','पेपर II (300)'));
             return '<button type="button" class="sy-pill'+(st.filter===k?' on':'')+'" data-sf="'+k+'">'+esc(lbl)+'</button>';
           }).join('')
+      +   '<button type="button" class="sy-pill'+(st.sortPyq?' on':'')+'" id="sySortPyq">'+esc(t('🔥 Most Asked (PYQ)','🔥 सर्वाधिक पूछे गए (PYQ)'))+'</button>'
       + '</div>';
 
+    var pyqMap = getPyqMap();
     var totalMatchedTopics = 0;
     SYLLABUS.forEach(function(sec){
       if(st.filter !== 'ALL' && sec.paper !== st.filter) return;
       var rowsHtml = '';
       var secTotal = 0;
-      sec.topics.forEach(function(tp){
+      var list = sec.topics.slice();
+      if(st.sortPyq){
+        list.sort(function(a, b){
+          var na = (pyqMap[a.id] || []).length;
+          var nb = (pyqMap[b.id] || []).length;
+          return nb - na;
+        });
+      }
+      list.forEach(function(tp){
         if(srch && (tp.en + ' ' + tp.hi).toLowerCase().indexOf(srch) === -1) return;
         totalMatchedTopics++;
+        var pList = pyqMap[tp.id] || [];
+        var pBadge = pyqBadgeHtml(tp.id, pList);
         if(tp.action){
-          rowsHtml += '<button type="button" class="sy-row" data-act="'+tp.action+'">'
+          var b2Info = (tp.id === 'p2b_speed' && (pyqMap._allB2 || []).length)
+            ? '<span class="sy-pyq hi">🔥 ' + pyqMap._allB2.length + ' Part B PYQs</span>'
+            : pBadge;
+          rowsHtml += '<div class="sy-row" style="cursor:pointer" data-act="'+tp.action+'">'
             + '<div><div class="sy-row-title">'+esc(t(tp.en, tp.hi))+'</div><div class="sy-row-sub">'+esc(t('Interactive tool / isolated module','इंटरैक्टिव टूल / अलग मॉड्यूल'))+'</div></div>'
-            + '<span class="sy-badge act">'+esc(t(tp.badgeEn, tp.badgeHi))+'</span>'
-            + '</button>';
+            + '<div class="sy-badges"><span class="sy-badge act">'+esc(t(tp.badgeEn, tp.badgeHi))+'</span>'+b2Info+'</div>'
+            + '</div>';
         } else {
           var qs = matchTopicQs(tp, allQ);
           secTotal += qs.length;
           var done = 0;
           qs.forEach(function(q){ if(seen[q.id]) done++; });
-          rowsHtml += '<button type="button" class="sy-row" data-tid="'+tp.id+'"'+(qs.length?'':' disabled style="opacity:.55"')+'>'
+          var impLbl = pList.length >= 5 ? t(' · High Yield',' · अति महत्वपूर्ण') : (pList.length >= 2 ? t(' · Important',' · महत्वपूर्ण') : '');
+          rowsHtml += '<div class="sy-row" data-tid="'+tp.id+'" style="'+(qs.length?'cursor:pointer':'opacity:.55')+'">'
             + '<div><div class="sy-row-title">'+esc(t(tp.en, tp.hi))+'</div>'
-            + '<div class="sy-row-sub">'+(qs.length ? esc(t('Solved: '+done+'/'+qs.length+' · Tap to start MCQs','हल: '+done+'/'+qs.length+' · MCQ शुरू करने के लिए टैप करें')) : esc(t('Coming soon','जल्द उपलब्ध')))+'</div></div>'
-            + '<span class="sy-badge">'+qs.length+' '+esc(t('MCQs','प्रश्न'))+'</span>'
-            + '</button>';
+            + '<div class="sy-row-sub">'+(qs.length ? esc(t('Solved: '+done+'/'+qs.length+impLbl+' · Tap for MCQs','हल: '+done+'/'+qs.length+impLbl+' · MCQ हेतु टैप करें')) : esc(t('Coming soon','जल्द उपलब्ध')))+'</div></div>'
+            + '<div class="sy-badges"><span class="sy-badge">'+qs.length+' '+esc(t('MCQs','प्रश्न'))+'</span>'+pBadge+'</div>'
+            + '</div>';
         }
       });
       if(!rowsHtml) return;
@@ -267,6 +347,20 @@
 
     body.querySelectorAll('[data-sf]').forEach(function(b){
       b.addEventListener('click', function(){ st.filter = b.getAttribute('data-sf'); render(); });
+    });
+    var spb = body.querySelector('#sySortPyq');
+    if(spb) spb.addEventListener('click', function(){ st.sortPyq = !st.sortPyq; render(); });
+    body.querySelectorAll('[data-pyq-tid]').forEach(function(b){
+      b.addEventListener('click', function(e){
+        e.stopPropagation();
+        var tid = b.getAttribute('data-pyq-tid');
+        var found = null;
+        SYLLABUS.forEach(function(sec){ sec.topics.forEach(function(tp){ if(tp.id === tid) found = tp; }); });
+        var pqs = getPyqMap()[tid] || [];
+        if(found && pqs.length){
+          startTopicQuiz({ en: found.en + ' (PYQs)', hi: found.hi + ' (PYQ)' }, pqs);
+        }
+      });
     });
     var sr = body.querySelector('#sySearch');
     var _tmr = null;
