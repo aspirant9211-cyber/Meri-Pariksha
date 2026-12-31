@@ -1,4 +1,4 @@
-const CACHE='pariksha-phase8-v94';
+const CACHE='pariksha-phase8-v100';
 const CORE=[
   './',
   './index.html',
@@ -22,6 +22,11 @@ const BANKS=[
   './speedy_ca_2026.js',
   './speedy_monthly_2026.js',
   './bank_polity.js',
+  './mpsi_polity_gemini.js',
+  './mpsi_history_gemini.js',
+  './mpsi_security_gemini.js',
+  './mpsi_economy_gemini.js',
+  './mpsi_environment_gemini.js',
   './hprof_unit1.js',
   './hprof_unit2.js',
   './hprof_unit3.js',
@@ -38,6 +43,7 @@ const BANKS=[
   './mpsi_history.js',
   './mpsi_modern_india.js',
   './mpsi_scitech.js',
+  './mpsi_scitech_gemini.js',
   './mpsi_social_justice.js',
   './mpsi_society.js'
 ];
