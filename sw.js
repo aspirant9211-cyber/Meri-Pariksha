@@ -1,4 +1,4 @@
-const CACHE='pariksha-phase8-v100';
+const CACHE='pariksha-phase8-v106';
 const CORE=[
   './',
   './index.html',
@@ -11,6 +11,7 @@ const CORE=[
   './warmup.js',
   './mpsi_arena.js',
   './mpsi_syllabus.js',
+  './mpsi_formulas.js',
   './current_affairs.js',
   './manifest.webmanifest',
   './pyq_mpsi_2026.js',

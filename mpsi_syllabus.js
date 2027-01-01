@@ -94,6 +94,10 @@
       en: 'Paper II · Part B — Maths, Reasoning, Statistics & Data Interpretation',
       hi: 'पेपर II · भाग B — गणित, तर्कशक्ति, सांख्यिकी एवं डेटा व्याख्या (DI)',
       topics: [
+        { id: 'p2b_formulas', en: 'Formula & Trap Vault (4 Volumes · 32 Master Cards)', hi: 'सूत्र एवं ट्रैप वॉल्ट (4 भाग · 32 मास्टर कार्ड)', action: 'formulas', badgeEn: 'Open Vault →', badgeHi: 'वॉल्ट खोलें →' },
+        { id: 'p2b_flashcards', en: 'Formula Flashcards (64 Active Recall Flip Cards)', hi: 'सूत्र फ्लैशकार्ड्स (64 एक्टिव रिकॉल कार्ड्स)', action: 'flashcards', badgeEn: 'Flip Cards →', badgeHi: 'कार्ड्स खोलें →' },
+        { id: 'p2b_sprint', en: '60-Sec Formula & Trap Sprint (40 Rapid-Fire Qs)', hi: '60-सेकंड सूत्र एवं ट्रैप स्प्रिंट (40 रैपिड प्रश्न)', action: 'sprint', badgeEn: 'Start Sprint →', badgeHi: 'स्प्रिंट शुरू →' },
+        { id: 'p2b_trainers', en: 'Mini Speed Trainers (Frac↔%, Clocks, Origin–Scale, Calendar)', hi: 'मिनी स्पीड ट्रेनर्स (भिन्न↔%, घड़ी, मूल–पैमाना, कैलेंडर)', action: 'trainers', badgeEn: 'Train Now →', badgeHi: 'अभ्यास करें →' },
         { id: 'p2b_speed', en: 'No-Calculator Speed Lab (16 Live Randomized Types)', hi: 'बिना कैलकुलेटर स्पीड लैब (16 लाइव प्रकार)', action: 'speed', badgeEn: 'Open Lab →', badgeHi: 'लैब खोलें →' },
         { id: 'p2b_di', en: 'Data Interpretation: Pie, Bar, Line Charts & Tables', hi: 'डेटा व्याख्या: पाई, दंड, रेखा आरेख एवं तालिका', action: 'speed', badgeEn: 'Live SVG DI →', badgeHi: 'लाइव SVG DI →' },
         { id: 'p2b_stmt', en: 'Statement & Assertion–Reason Reasoning Drill', hi: 'कथन एवं अभिकथन–कारण अभ्यास', action: 'stmt', badgeEn: 'Open Drill →', badgeHi: 'ड्रिल खोलें →' },
@@ -381,6 +385,10 @@
         var act = b.getAttribute('data-act');
         closeSyllabus();
         if(act === 'ca' && window.ParikshaCA) window.ParikshaCA.open('mp');
+        else if(act === 'formulas' && window.ParikshaFormulas) window.ParikshaFormulas.open();
+        else if(act === 'flashcards' && window.ParikshaFormulas) window.ParikshaFormulas.openFlashcards();
+        else if(act === 'sprint' && window.ParikshaFormulas) window.ParikshaFormulas.openSprint();
+        else if(act === 'trainers' && window.ParikshaFormulas) window.ParikshaFormulas.openTrainers();
         else if(window.ParikshaArena) window.ParikshaArena.open(act);
       });
     });

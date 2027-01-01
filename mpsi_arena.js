@@ -933,7 +933,7 @@
       +   '<b style="font-size:14px;flex:1" id="maTitle">Arena</b>'
       +   '<span class="ma-chip" id="maTimer">35s</span>'
       +   '<button type="button" class="ma-btn" id="maLangBtn" aria-label="Language">हिं / EN</button>'
-      +   '<button type="button" class="ma-btn" id="maOpenPad" title="Scratchpad">✏️</button>'
+      +   '<button type="button" class="ma-btn" id="maOpenFormula" title="Formula Hint">📐</button><button type="button" class="ma-btn" id="maOpenPad" title="Scratchpad">✏️</button>'
       +   '<button type="button" class="ma-btn" id="maClose">✕</button>'
       + '</div>'
       + '<div class="ma-body" id="maBody"></div>'
@@ -941,6 +941,7 @@
     document.body.appendChild(ov);
     ov.querySelector('#maClose').addEventListener('click', closeArena);
     ov.querySelector('#maOpenPad').addEventListener('click', openPad);
+    ov.querySelector('#maOpenFormula').addEventListener('click', function(){ if(window.ParikshaFormulas){ var b = ov.querySelector('#maBody'); window.ParikshaFormulas.openContextHint(b ? b.textContent : ''); } });
     ov.querySelector('#maLangBtn').addEventListener('click', function(){
       toggleGlobalLang();
       syncAllLang();
