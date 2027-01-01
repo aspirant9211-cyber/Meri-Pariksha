@@ -11,7 +11,6 @@ on:
       - 'manifest.webmanifest'
       - 'icon-192.png'
       - 'icon-512.png'
-      - 'hanuman-logo.svg'
       - '.github/workflows/build-android-apk.yml'
   workflow_dispatch:
 
@@ -44,32 +43,36 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www
-          cp index.html *.js manifest.webmanifest sw.js icon-192.png icon-512.png hanuman-logo.svg www/
+          cp index.html *.js manifest.webmanifest sw.js icon-192.png icon-512.png www/
 
       - name: Add Android platform
         run: npx cap add android
 
-      - name: Apply Hanuman launcher icon
+      - name: Configure Android back navigation
         run: |
-          python -m pip install --quiet pillow cairosvg
           python - <<'PY'
-          import cairosvg
-          from PIL import Image
-          import io, os
-          cairosvg.svg2png(url='hanuman-logo.svg', write_to='/tmp/hanuman.png', output_width=1024, output_height=1024)
-          im=Image.open('/tmp/hanuman.png').convert('RGBA')
-          for density,size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
-              d=f'android/app/src/main/res/mipmap-{density}'
-              os.makedirs(d,exist_ok=True)
-              icon=im.resize((size,size),Image.Resampling.LANCZOS)
-              icon.save(f'{d}/ic_launcher.png')
-              icon.save(f'{d}/ic_launcher_round.png')
-          # Adaptive-icon foreground with safe padding
-          fg=Image.new('RGBA',(432,432),(0,0,0,0))
-          art=im.resize((320,320),Image.Resampling.LANCZOS)
-          fg.alpha_composite(art,(56,56))
-          os.makedirs('android/app/src/main/res/drawable',exist_ok=True)
-          fg.save('android/app/src/main/res/drawable/ic_launcher_foreground.png')
+          from pathlib import Path
+          candidates = list(Path('android/app/src/main/java').rglob('MainActivity.java'))
+          if not candidates:
+              raise SystemExit('MainActivity.java not found')
+          p = candidates[0]
+          p.write_text('''package com.meripariksha.app;
+
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onBackPressed() {
+                  if (getBridge() != null && getBridge().getWebView() != null
+                          && getBridge().getWebView().canGoBack()) {
+                      getBridge().getWebView().goBack();
+                  } else {
+                      super.onBackPressed();
+                  }
+              }
+          }
+          ''')
+          print('Back navigation enabled in', p)
           PY
 
       - name: Sync Android project
