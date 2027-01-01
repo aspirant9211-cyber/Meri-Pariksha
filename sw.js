@@ -1,4 +1,4 @@
-const CACHE='pariksha-phase8-v106';
+const CACHE='pariksha-phase8-v107';
 const CORE=[
   './',
   './index.html',
@@ -15,8 +15,8 @@ const CORE=[
   './current_affairs.js',
   './manifest.webmanifest',
   './pyq_mpsi_2026.js',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icon-192.png',
+  './icon-512.png'
 ];
 const BANKS=[
   './current_affairs_2026.js',
